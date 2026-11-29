@@ -1,0 +1,42 @@
+{
+  "name": "iyc-demo-ai-experience",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IYC concept demo: Orrery, a simulated local-retrieval knowledge assistant for a fictional company (Calder & Sand).",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev -p 4178",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build",
+    "start": "node scripts/serve.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test --trace off",
+    "test:unit": "playwright test --project=unit --trace off",
+    "assets": "node scripts/generate-assets.mjs",
+    "measure": "node scripts/measure.mjs",
+    "shots": "SHOTS=1 playwright test tests/screenshots.spec.ts --project=shots --trace off"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/ibm-plex-sans": "5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.0",
+    "@fontsource/instrument-serif": "5.3.0",
+    "@fontsource/noto-naskh-arabic": "5.3.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "typescript": "5.9.3"
+  }
+}
