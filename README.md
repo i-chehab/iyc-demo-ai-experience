@@ -33,6 +33,34 @@ assistants and workflow automation.
 - For tests and asset generation: Playwright's Chromium (`@playwright/test@1.63.0` is pinned;
   run `pnpm exec playwright install chromium` if your machine doesn't have it)
 
+## One-step setup scripts
+
+`scripts/project.sh` (macOS / Linux / Git Bash) and `scripts/project.ps1` (Windows PowerShell) clone or
+update the repository, install, lint, typecheck, build, test and preview. They work inside the checkout
+or as a standalone copy (then they clone into `./iyc-demo-ai-experience` first).
+
+```bash
+bash project.sh                 # clone (or update) + install + check + build + test
+```
+
+```bash
+scripts/project.sh preview      # serve the build on http://127.0.0.1:4178
+```
+
+```bash
+scripts/project.sh update build preview
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\project.ps1 update build preview
+```
+
+Commands: `clone`, `update`, `install`, `check`, `build`, `test`, `preview`, `dev`, `shots`, `clean`, `all`
+(default). Settings via environment: `BRANCH`, `REPO_URL`, `DIR`, `PORT`, `HOST`, and `WITH_DEPS=1` (Linux:
+also install Chromium's system libraries). `update` refuses to run over uncommitted changes and only
+fast-forwards. The repository is private, so the machine needs Git access to it (GitHub login, credential
+manager or SSH).
+
 ## Commands
 
 ```bash
