@@ -22,7 +22,8 @@
 #   all       clone/update + install + check + build + test
 #
 # Environment variables:
-#   REPO_URL  default https://github.com/i-chehab/iyc-demo-ai-experience.git
+#   REPO_URL  default git@github.com:i-chehab/iyc-demo-ai-experience.git (SSH)
+#             HTTPS alternative: https://github.com/i-chehab/iyc-demo-ai-experience.git
 #   BRANCH    default claude/peaceful-curie-c32yb5
 #   DIR       clone target when run outside the repo (default ./iyc-demo-ai-experience)
 #   PORT      preview port (default 4178)
@@ -35,7 +36,7 @@
 #   BRANCH=main scripts/project.sh update
 set -euo pipefail
 
-REPO_URL="${REPO_URL:-https://github.com/i-chehab/iyc-demo-ai-experience.git}"
+REPO_URL="${REPO_URL:-git@github.com:i-chehab/iyc-demo-ai-experience.git}"
 BRANCH="${BRANCH:-claude/peaceful-curie-c32yb5}"
 PORT="${PORT:-4178}"
 HOST="${HOST:-127.0.0.1}"
@@ -102,7 +103,18 @@ cmd_clone() {
     return
   fi
   say "Cloning $REPO_URL ($BRANCH) into $ROOT"
-  git clone --branch "$BRANCH" "$REPO_URL" "$ROOT"
+  if ! git clone --branch "$BRANCH" "$REPO_URL" "$ROOT"; then
+    case "$REPO_URL" in
+      git@* | ssh://*)
+        die "SSH clone failed. Check your key with: ssh -T git@github.com
+  (it should greet you by username). If you have no key yet:
+    ssh-keygen -t ed25519 -C \"you@example.com\"
+    cat ~/.ssh/id_ed25519.pub   # add it at https://github.com/settings/keys
+  Or clone over HTTPS instead:
+    REPO_URL=https://github.com/i-chehab/iyc-demo-ai-experience.git $0 clone" ;;
+      *) die "Clone failed (check your GitHub access to this private repository)." ;;
+    esac
+  fi
   IN_REPO=1
 }
 

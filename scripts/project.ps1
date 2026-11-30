@@ -12,7 +12,7 @@
     (same meaning as scripts/project.sh - see that file or the README)
 
   Parameters / environment:
-    -RepoUrl  (default https://github.com/i-chehab/iyc-demo-ai-experience.git)
+    -RepoUrl  (default git@github.com:i-chehab/iyc-demo-ai-experience.git; HTTPS also works)
     -Branch   (default claude/peaceful-curie-c32yb5)
     -Dir      clone target when run outside the repo (default .\iyc-demo-ai-experience)
     -Port     preview port (default 4178)
@@ -24,7 +24,7 @@
 #>
 param(
   [Parameter(Position = 0, ValueFromRemainingArguments = $true)] [string[]] $Commands = @('all'),
-  [string] $RepoUrl = $(if ($env:REPO_URL) { $env:REPO_URL } else { 'https://github.com/i-chehab/iyc-demo-ai-experience.git' }),
+  [string] $RepoUrl = $(if ($env:REPO_URL) { $env:REPO_URL } else { 'git@github.com:i-chehab/iyc-demo-ai-experience.git' }),
   [string] $Branch = $(if ($env:BRANCH) { $env:BRANCH } else { 'claude/peaceful-curie-c32yb5' }),
   [string] $Dir = $(if ($env:DIR) { $env:DIR } else { Join-Path (Get-Location) 'iyc-demo-ai-experience' }),
   [int] $Port = $(if ($env:PORT) { [int]$env:PORT } else { 4178 }),

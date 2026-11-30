@@ -58,8 +58,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\project.ps1 update build prev
 Commands: `clone`, `update`, `install`, `check`, `build`, `test`, `preview`, `dev`, `shots`, `clean`, `all`
 (default). Settings via environment: `BRANCH`, `REPO_URL`, `DIR`, `PORT`, `HOST`, and `WITH_DEPS=1` (Linux:
 also install Chromium's system libraries). `update` refuses to run over uncommitted changes and only
-fast-forwards. The repository is private, so the machine needs Git access to it (GitHub login, credential
-manager or SSH).
+fast-forwards. Cloning uses SSH by default (`git@github.com:i-chehab/iyc-demo-ai-experience.git`), so the machine
+needs an SSH key added to GitHub; for HTTPS set
+`REPO_URL=https://github.com/i-chehab/iyc-demo-ai-experience.git`.
 
 ## Commands
 
