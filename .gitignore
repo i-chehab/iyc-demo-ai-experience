@@ -12,3 +12,4 @@ blob-report/
 *.log
 /coverage
 /tmp
+.captures-tmp/

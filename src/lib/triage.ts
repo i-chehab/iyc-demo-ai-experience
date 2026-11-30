@@ -15,7 +15,7 @@ interface CategoryDef {
   words: Record<string, number>; // surface words (EN + AR) → weight
 }
 
-const CATEGORY_DEFS: CategoryDef[] = [
+export const CATEGORY_DEFS: CategoryDef[] = [
   {
     id: "delivery",
     docs: ["kb-01"],
@@ -66,7 +66,7 @@ const CATEGORY_DEFS: CategoryDef[] = [
   },
 ];
 
-const URGENT_WORDS = [
+export const URGENT_WORDS = [
   "urgent", "urgently", "asap", "emergency", "today", "safety", "unsafe", "injury", "injured", "hurt", "danger", "dangerous", "blocked", "sharp",
   "عاجل", "عاجلًا", "طارئ", "اليوم", "السلامة", "خطر", "إصابة", "حادة", "فورًا",
 ];
@@ -89,7 +89,7 @@ const CATEGORIES = CATEGORY_DEFS.map((d) => ({ ...d, termWeights: toTermWeights(
 const URGENT_NORMS = new Set(URGENT_WORDS.map((w) => normalize(w)));
 
 /** Explainable combination rules. */
-const COMBOS: { all: string[]; category: CategoryId; bonus: number; ground: string }[] = [
+export const COMBOS: { all: string[]; category: CategoryId; bonus: number; ground: string }[] = [
   // "arrived damaged" is a returns case (KB-02 §3), not a delivery-scheduling one.
   { all: ["§damage", "§deliver"], category: "returns", bonus: 2, ground: "kb-02-3" },
 ];

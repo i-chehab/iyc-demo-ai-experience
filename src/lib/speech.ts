@@ -34,7 +34,9 @@ export function useSpeech() {
       const synth = window.speechSynthesis;
       synth.cancel();
       const voices = synth.getVoices();
-      const voice = voices.find((v) => v.lang.toLowerCase().startsWith(lang));
+      // Prefer a voice the browser reports as on-device (localService); fall back to any voice for the language.
+      const forLang = voices.filter((v) => v.lang.toLowerCase().startsWith(lang));
+      const voice = forLang.find((v) => v.localService === true) ?? forLang[0];
       if (voices.length > 0 && !voice) {
         setSpeakingId(null);
         return "no-voice";

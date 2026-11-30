@@ -120,14 +120,7 @@ export function openInLibrary(passageId: string, lang: Lang) {
 
 /* ---------- Locale ---------- */
 
-export const LOCALE_KEY = "orrery:locale";
-export function rememberLocale(l: Lang) {
-  try {
-    window.localStorage.setItem(LOCALE_KEY, l);
-  } catch {
-    /* ignore */
-  }
-}
+export { LOCALE_KEY, rememberLocale } from "@/lib/locale-memory";
 
 /* ---------- One-time hydration from storage ---------- */
 

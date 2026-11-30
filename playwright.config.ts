@@ -20,7 +20,7 @@ export default defineConfig({
   projects: [
     { name: "unit", testMatch: /unit\/.*\.spec\.ts/ },
     { name: "desktop", testMatch: /e2e\/.*\.spec\.ts/, testIgnore: /fallback/, use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 900 } } },
-    { name: "mobile", testMatch: /e2e\/(core|layout)\.spec\.ts/, use: { ...devices["Pixel 7"] } },
+    { name: "mobile", testMatch: /e2e\/(core|layout|site)\.spec\.ts/, use: { ...devices["Pixel 7"] } },
     {
       name: "no-webgl",
       testMatch: /e2e\/fallback\.spec\.ts/,

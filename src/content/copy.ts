@@ -59,8 +59,9 @@ const en = {
   newTab: "(opens in a new tab)",
   disclosure: {
     label: "Concept demo disclosure",
-    tag: "IYC concept demo",
-    text: "Calder & Sand and every document here are fictional. Answers come from simulated, local keyword retrieval in your browser — not a live AI model. Nothing you type leaves this page.",
+    tag: "IYC self-initiated concept",
+    text: "Not client work and not a product on sale. Calder & Sand and every document here are fictional. Answers come from simulated, local keyword retrieval in your browser — not a live AI model. This site sends nothing you type anywhere.",
+    short: "Fictional company and documents. Simulated local retrieval — not a live AI model. Nothing you type is sent.",
   },
   hero: {
     eyebrow: "AI integration showcase",
@@ -90,6 +91,7 @@ const en = {
     title: "Ask the knowledge desk",
     lede: "Ask about delivery, returns, warranty, billing, projects or care plans — in English or Arabic. Try something the library doesn't cover to see Orrery decline instead of guessing.",
     engine: "Simulated · local retrieval · not a live model",
+    simShort: "Simulated · not a live model",
     conversation: "Conversation",
     placeholder: "Ask a question in English or Arabic…",
     inputLabel: "Your question",
@@ -258,8 +260,9 @@ const ar: Copy = {
   newTab: "(يُفتح في تبويب جديد)",
   disclosure: {
     label: "إفصاح العرض المفاهيمي",
-    tag: "عرض مفاهيمي من IYC",
-    text: "شركة «كالدر وساند» وجميع المستندات هنا خيالية. تأتي الإجابات من استرجاع محلي مُحاكى قائم على الكلمات المفتاحية داخل متصفحك، وليس من نموذج ذكاء اصطناعي حيّ. لا يغادر أي شيء تكتبه هذه الصفحة.",
+    tag: "مفهوم بمبادرة ذاتية من IYC",
+    text: "ليس عملًا لعميل ولا منتجًا معروضًا للبيع. شركة «كالدر وساند» وجميع المستندات هنا خيالية. تأتي الإجابات من استرجاع محلي مُحاكى قائم على الكلمات المفتاحية داخل متصفحك، وليس من نموذج ذكاء اصطناعي حيّ. لا يرسل هذا الموقع أي شيء تكتبه إلى أي جهة.",
+    short: "شركة ومستندات خيالية. استرجاع محلي مُحاكى، وليس من نموذج ذكاء اصطناعي حيّ. لا يُرسَل شيء مما تكتبه.",
   },
   hero: {
     eyebrow: "عرض لتكامل الذكاء الاصطناعي",
@@ -289,6 +292,7 @@ const ar: Copy = {
     title: "اسأل مكتب المعرفة",
     lede: "اسأل عن التوصيل أو الإرجاع أو الضمان أو الفواتير أو المشاريع أو خطط العناية، بالعربية أو الإنجليزية. وجرّب سؤالًا لا تغطيه المكتبة لترى كيف يعتذر «مدار» بدلًا من التخمين.",
     engine: "محاكاة · استرجاع محلي · ليس نموذجًا حيًّا",
+    simShort: "محاكاة · ليس نموذجًا حيًّا",
     conversation: "المحادثة",
     placeholder: "اكتب سؤالك بالعربية أو الإنجليزية…",
     inputLabel: "سؤالك",

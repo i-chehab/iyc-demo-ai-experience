@@ -14,8 +14,9 @@ const sizes = (buf) => ({
 });
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 
-for (const locale of ["en", "ar"]) {
-  const html = readFileSync(join(OUT, locale, "index.html"));
+const ROUTES = ["", "product/", "use-cases/", "docs/", "security/", "about/", "demo/"];
+for (const locale of ["en", "ar"]) for (const route of ROUTES) {
+  const html = readFileSync(join(OUT, locale, route, "index.html"));
   const text = html.toString();
   const js = [...new Set([...text.matchAll(/<script[^>]+src="([^"]+\.js)"/g)].map((m) => m[1]))];
   const css = [...new Set([...text.matchAll(/<link[^>]+href="([^"]+\.css)"/g)].map((m) => m[1]))];
@@ -30,7 +31,7 @@ for (const locale of ["en", "ar"]) {
   const j = sum(js);
   const c = sum(css);
   const h = sizes(html);
-  console.log(`/${locale}/  HTML ${kb(h.raw)} (gz ${kb(h.gz)})`);
+  console.log(`/${locale}/${route}  HTML ${kb(h.raw)} (gz ${kb(h.gz)})`);
   console.log(`  initial JS: ${js.length} files, ${kb(j.raw)} raw, ${kb(j.gz)} gzip, ${kb(j.br)} brotli`);
   console.log(`  CSS:        ${css.length} files, ${kb(c.raw)} raw, ${kb(c.gz)} gzip`);
 }
@@ -39,6 +40,6 @@ const tot = allJs.reduce((a, f) => a + statSync(f).size, 0);
 console.log(`all static JS: ${allJs.length} files, ${kb(tot)} raw`);
 const fonts = walk(join(OUT, "_next")).filter((f) => /\.woff2?$/.test(f));
 console.log(`font files emitted: ${fonts.length}, ${kb(fonts.reduce((a, f) => a + statSync(f).size, 0))} total (browsers fetch only the unicode-range subsets used)`);
-for (const f of ["og-en.png", "og-ar.png", "icon-192.png", "icon-512.png", "apple-icon.png", "favicon.svg"]) {
+for (const f of ["og-en.png", "og-ar.png", "icon-192.png", "icon-512.png", "apple-icon.png", "favicon.svg", ...readdirSync(join(OUT, "captures")).map((c) => `captures/${c}`)]) {
   console.log(`public/${f}: ${kb(statSync(join(OUT, f)).size)}`);
 }

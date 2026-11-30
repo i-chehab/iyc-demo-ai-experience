@@ -1,0 +1,298 @@
+/** Product and use-case page copy (EN/AR). Server-only. */
+import type { Lang } from "@/content/kb";
+
+export type CaptureId = "answer" | "trace" | "refusal" | "ticket";
+
+const productEn = {
+  kicker: "Product",
+  title: "A knowledge desk you can audit, sentence by sentence.",
+  lede: "This page describes the sandbox as it runs today. Anything that does not exist yet is marked “Illustrative — not implemented”. The engine is deterministic keyword retrieval and rule-based workflow simulation in your browser, not a live language model.",
+  inDemo: "In the demo",
+  capsTitle: "What the sandbox does",
+  caps: [
+    {
+      id: "retrieval",
+      t: "Knowledge retrieval",
+      d: "Each question is matched against the passages written in the question's language. Words are normalised (case, Arabic letter forms and diacritics, common prefixes and suffixes), linked through a short hand-written synonym list, and ranked with BM25, a long-established keyword-scoring formula. A trace panel lists the top passages, their scores and the matched terms.",
+      shot: "trace" as CaptureId,
+      alt: "Retrieval trace panel showing question coverage against the threshold and the top passages with BM25 scores and matched terms.",
+    },
+    {
+      id: "answers",
+      t: "Cited answers",
+      d: "An answer is one or two whole sentences copied from the best passage, followed by a numbered citation. The citation focuses a source card with the full passage and highlighted matched words; “Open in library” jumps to the same passage in the document library. A second source is cited only when it scores within 85% of the first.",
+      shot: "answer" as CaptureId,
+      alt: "A quoted answer about chair warranties with a citation badge, next to the source card showing the full passage from KB-03.",
+    },
+    {
+      id: "refusal",
+      t: "Refusal behaviour",
+      d: "If the best passage covers less than 55% of the question's weighted vocabulary, or scores below 1.6, the desk replies that it won't guess, cites nothing, and offers the library's topics as next steps. A coverage meter shows how far short the question fell.",
+      shot: "refusal" as CaptureId,
+      alt: "A declined question with the message that the assistant won't guess, a list of topic buttons and a coverage meter below the threshold.",
+    },
+    {
+      id: "workflow",
+      t: "Workflow preview",
+      d: "Paste a customer message and the rules engine assigns a queue, a priority and a confidence label, extracts order numbers, masks e-mail addresses and phone numbers, attaches the most relevant policy sentence and drafts a reply. The ticket is stamped “Preview — not created, not sent”; you can copy it as JSON or mark it reviewed on the page.",
+      shot: "ticket" as CaptureId,
+      alt: "A ticket preview with queue, high priority, first-response target quoted from KB-04, detected signals and a draft reply, stamped preview only.",
+    },
+  ],
+  libraryTitle: "Document library and knowledge map",
+  libraryText: "All ten documents are readable in full, in English or Arabic, with a deep link to every passage (for example /en/demo/#kb-03-2). The knowledge map draws the documents on three slow orbits; documents an answer cited light up, and selecting one asks its sample question. Motion pauses on request and never runs with reduced-motion settings.",
+  accessTitle: "Language, access and listening",
+  accessText: "The interface is fully bilingual with right-to-left layout for Arabic; questions are answered in the language they are asked. Every control works by keyboard. Read-aloud is off by default, runs only when you press Listen, and uses whatever voices your browser and device provide — availability, especially for Arabic, varies by device.",
+  specTitle: "Sandbox specifications",
+  specNote: "Read from the source code at build time, not typed by hand.",
+  specRows: {
+    docs: "Documents",
+    passages: "Passages",
+    languages: "Languages",
+    languagesV: "English, Arabic",
+    ranking: "Ranking",
+    gate: "Refusal gate",
+    gateV: (c: string, s: string) => `coverage ≥ ${c} and score ≥ ${s}`,
+    second: "Second source",
+    secondV: (r: string) => `only if ≥ ${r} of the top score`,
+    queues: "Workflow queues",
+    queuesV: (n: number) => `${n} + general`,
+    synonyms: "Synonym groups",
+    network: "Requests carrying your text",
+    networkV: "none (checked by automated tests)",
+    storage: "Stored in your browser",
+    storageV: "conversation: this tab's session storage · preferences and language: local storage",
+  },
+  compareTitle: "Sandbox today, production tomorrow",
+  compareLede: "The “In this sandbox” column is implemented. The last column is what a real deployment would still need; none of it exists in Orrery.",
+  compareCols: ["Area", "In this sandbox", "A production build would need"],
+  compare: [
+    ["Knowledge", "10 fictional documents, bundled with the page", "Owned, versioned content with review and expiry dates"],
+    ["Answering", "Verbatim quotes chosen by keyword scoring", "An evaluated retrieval method; any generated wording checked against its sources"],
+    ["Refusals", "Fixed thresholds tuned on the sample questions", "Thresholds set from an evaluation set of real questions, monitored over time"],
+    ["Workflow", "Keyword rules; a preview that is never sent", "Integration with a helpdesk after human approval, with audit history"],
+    ["Privacy", "Local processing; regex masking of e-mails and phones", "Data-protection review, retention rules, and PII detection tested on real data"],
+    ["Access", "Public page, no accounts", "Identity, permissions per source and administrative controls"],
+  ],
+  futureTitle: "Possible next capabilities",
+  futureLede: "Ideas a real project might explore. They are not built, not tested and not promised.",
+  future: [
+    "Importing documents from an existing knowledge base, with a reviewer approving each change",
+    "Optional generated summaries that are only shown when every sentence can be traced to a cited passage",
+    "Handing approved tickets to a helpdesk, with the reviewer recorded",
+    "A report of declined questions, so content owners can see what people ask that the documents don't cover",
+    "Separate libraries per team or audience, with permissions on each",
+  ],
+  ctaTitle: "Want to see this pattern on your own documents?",
+  ctaText: "Orrery uses a fictional library. A real project starts with your content, your questions and your review process — IYC can help you scope it.",
+};
+type Product = typeof productEn;
+
+const productAr: Product = {
+  kicker: "المنتج",
+  title: "مكتب معرفة يمكنك تدقيقه جملةً جملة.",
+  lede: "تصف هذه الصفحة البيئة التجريبية كما تعمل اليوم. وكل ما لم يُنفَّذ بعد يحمل وسم «توضيحي — غير مُنفَّذ». المحرّك استرجاع حتمي بالكلمات المفتاحية ومحاكاة لسير العمل قائمة على القواعد داخل متصفحك، وليس نموذجًا لغويًا حيًّا.",
+  inDemo: "في العرض",
+  capsTitle: "ما الذي تفعله البيئة التجريبية",
+  caps: [
+    {
+      id: "retrieval",
+      t: "استرجاع المعرفة",
+      d: "يُطابَق كل سؤال مع الفقرات المكتوبة بلغة السؤال. تُوحَّد الكلمات (حالة الأحرف، وصور الحروف العربية والتشكيل، والسوابق واللواحق الشائعة)، وتُربط عبر قائمة مرادفات قصيرة مكتوبة يدويًا، ثم تُرتَّب بخوارزمية BM25، وهي معادلة راسخة لتقييم الكلمات المفتاحية. وتعرض لوحة الأثر أعلى الفقرات ودرجاتها والمصطلحات المطابقة.",
+      shot: "trace" as CaptureId,
+      alt: "لوحة أثر الاسترجاع تُظهر تغطية السؤال مقارنةً بالعتبة، وأعلى الفقرات مع درجات BM25 والمصطلحات المطابقة.",
+    },
+    {
+      id: "answers",
+      t: "إجابات موثّقة",
+      d: "الإجابة جملة أو جملتان كاملتان منسوختان من أفضل فقرة، يليهما رقم المرجع. يركّز زر المرجع على بطاقة المصدر التي تعرض الفقرة كاملة مع إبراز الكلمات المطابقة، ويأخذك «افتح في المكتبة» إلى الفقرة نفسها في مكتبة المستندات. ولا يُستشهد بمصدر ثانٍ إلا إذا بلغت درجته 85% من درجة الأول.",
+      shot: "answer" as CaptureId,
+      alt: "إجابة مقتبسة عن ضمان الكراسي مع رقم المرجع، وبجانبها بطاقة المصدر التي تعرض الفقرة كاملة من KB-03.",
+    },
+    {
+      id: "refusal",
+      t: "سلوك الاعتذار",
+      d: "إذا غطّت أفضل فقرة أقل من 55% من مفردات السؤال الموزونة، أو كانت درجتها أقل من 1.6، يردّ المكتب بأنه لن يخمّن، ولا يستشهد بشيء، ويعرض موضوعات المكتبة كخطوات تالية. ويُظهر مقياس التغطية مقدار القصور.",
+      shot: "refusal" as CaptureId,
+      alt: "سؤال تم الاعتذار عنه مع رسالة بأن المساعد لن يخمّن، وقائمة أزرار بالموضوعات، ومقياس تغطية دون العتبة.",
+    },
+    {
+      id: "workflow",
+      t: "معاينة سير العمل",
+      d: "الصق رسالة عميل فيحدد محرّك القواعد قائمة المعالجة والأولوية ووسم الثقة، ويستخرج أرقام الطلبات، ويُخفي عناوين البريد الإلكتروني وأرقام الهواتف، ويرفق أنسب جملة من السياسة، ويُعدّ مسودة رد. وتُختم التذكرة بعبارة «معاينة — لم تُنشأ ولم تُرسل»، ويمكنك نسخها بصيغة JSON أو تعليمها كمراجَعة داخل الصفحة.",
+      shot: "ticket" as CaptureId,
+      alt: "معاينة تذكرة تتضمن قائمة المعالجة والأولوية العالية وهدف الرد الأول مقتبسًا من KB-04 والمؤشرات المرصودة ومسودة رد، مختومة بأنها معاينة فقط.",
+    },
+  ],
+  libraryTitle: "مكتبة المستندات وخريطة المعرفة",
+  libraryText: "يمكن قراءة المستندات العشرة كاملة بالعربية أو الإنجليزية، مع رابط مباشر لكل فقرة (مثل ‎/ar/demo/#kb-03-2). وترسم خريطة المعرفة المستندات على ثلاثة مدارات بطيئة؛ تُضيء المستندات التي استشهدت بها الإجابة، واختيار أحدها يطرح سؤاله النموذجي. وتتوقف الحركة عند الطلب، ولا تعمل أبدًا مع إعداد تقليل الحركة.",
+  accessTitle: "اللغة وإمكانية الوصول والاستماع",
+  accessText: "الواجهة ثنائية اللغة بالكامل مع تخطيط من اليمين إلى اليسار للعربية، ويُجاب عن كل سؤال باللغة التي طُرح بها. تعمل جميع عناصر التحكم بلوحة المفاتيح. والقراءة الصوتية معطّلة افتراضيًا، ولا تعمل إلا عند الضغط على «استمع»، وتستخدم الأصوات التي يوفرها متصفحك وجهازك — ويختلف توفرها، خصوصًا للعربية، من جهاز إلى آخر.",
+  specTitle: "مواصفات البيئة التجريبية",
+  specNote: "تُقرأ من الشيفرة المصدرية عند البناء، ولا تُكتب يدويًا.",
+  specRows: {
+    docs: "المستندات",
+    passages: "الفقرات",
+    languages: "اللغات",
+    languagesV: "العربية، الإنجليزية",
+    ranking: "الترتيب",
+    gate: "بوابة الاعتذار",
+    gateV: (c: string, s: string) => `تغطية ≥ ${c} ودرجة ≥ ${s}`,
+    second: "المصدر الثاني",
+    secondV: (r: string) => `فقط إذا بلغ ≥ ${r} من أعلى درجة`,
+    queues: "قوائم سير العمل",
+    queuesV: (n: number) => `${n} + الاستفسارات العامة`,
+    synonyms: "مجموعات المرادفات",
+    network: "طلبات شبكية تحمل نصّك",
+    networkV: "لا شيء (تتحقق منه اختبارات آلية)",
+    storage: "ما يُحفظ في متصفحك",
+    storageV: "المحادثة: ذاكرة الجلسة لهذا التبويب · التفضيلات واللغة: التخزين المحلي",
+  },
+  compareTitle: "البيئة التجريبية اليوم، والنسخة الفعلية غدًا",
+  compareLede: "ما في عمود «في هذه البيئة التجريبية» مُنفَّذ. أما العمود الأخير فهو ما يحتاجه التطبيق الفعلي، ولا شيء منه موجود في «مدار».",
+  compareCols: ["المجال", "في هذه البيئة التجريبية", "ما تحتاجه النسخة الفعلية"],
+  compare: [
+    ["المعرفة", "10 مستندات خيالية مضمّنة في الصفحة", "محتوى له مالك وإصدارات، مع مراجعة وتواريخ انتهاء صلاحية"],
+    ["الإجابة", "اقتباسات حرفية تُختار بتقييم الكلمات المفتاحية", "طريقة استرجاع خضعت للتقييم، وأي صياغة مولَّدة تُطابَق مع مصادرها"],
+    ["الاعتذار", "عتبات ثابتة ضُبطت على الأسئلة النموذجية", "عتبات تُحدَّد من مجموعة تقييم لأسئلة حقيقية وتُراقَب مع الوقت"],
+    ["سير العمل", "قواعد كلمات مفتاحية؛ معاينة لا تُرسل أبدًا", "تكامل مع نظام الدعم بعد الموافقة البشرية، مع سجل تدقيق"],
+    ["الخصوصية", "معالجة محلية؛ إخفاء البريد والهاتف بالتعابير النمطية", "مراجعة لحماية البيانات، وقواعد للاحتفاظ، وكشف للبيانات الشخصية مُختبر على بيانات فعلية"],
+    ["الوصول", "صفحة عامة بلا حسابات", "هوية وصلاحيات لكل مصدر وأدوات تحكم إدارية"],
+  ],
+  futureTitle: "قدرات محتملة لاحقًا",
+  futureLede: "أفكار قد يستكشفها مشروع فعلي. لم تُبنَ ولم تُختبر وليست وعدًا.",
+  future: [
+    "استيراد المستندات من قاعدة معرفة قائمة، مع اعتماد مراجع لكل تغيير",
+    "ملخصات مولَّدة اختيارية لا تُعرض إلا إذا أمكن تتبع كل جملة إلى فقرة مُستشهد بها",
+    "تسليم التذاكر المعتمدة إلى نظام الدعم مع تسجيل اسم المراجع",
+    "تقرير بالأسئلة التي تم الاعتذار عنها، ليرى مالكو المحتوى ما يسأل عنه الناس ولا تغطيه المستندات",
+    "مكتبات منفصلة لكل فريق أو جمهور، مع صلاحيات لكل منها",
+  ],
+  ctaTitle: "هل تريد رؤية هذا النمط على مستنداتك؟",
+  ctaText: "يستخدم «مدار» مكتبة خيالية. أما المشروع الفعلي فيبدأ بمحتواك وأسئلتك وآلية المراجعة لديك — ويمكن لـ IYC مساعدتك في تحديد نطاقه.",
+};
+
+const SUPPORT_QS = { en: ["Can I return a custom-made sofa?", "How quickly do you respond to urgent issues?", "Do you deliver on weekends?"], ar: ["هل يمكنني إرجاع أريكة مصنوعة حسب الطلب؟", "ما سرعة الرد على المشكلات العاجلة؟", "هل توصلون في عطلة نهاية الأسبوع؟"] };
+const INTERNAL_QS = { en: ["How are fit-out projects billed?", "What is not covered by the warranty?", "When is the support desk open?", "What is the parental leave policy?"], ar: ["كيف تُفوتر مشاريع التجهيز؟", "ما الذي لا يشمله الضمان؟", "ما ساعات عمل مكتب الدعم؟", "ما سياسة إجازة الأبوة؟"] };
+const OPS_INQUIRIES = {
+        en: [
+          "One of the task chairs we bought two years ago has a broken tilt mechanism. Is this covered by the warranty? Order CS-30577.",
+          "Hi, this is about order CS-48213 — the delivery is late. Call me on +44 20 7946 0123 or email facilities@example.com.",
+        ],
+        ar: [
+          "وصلتنا الفاتورة الخاصة بالطلب CS-51920 وفيها اسم الشركة خطأ. كيف يمكن تصحيح الفاتورة؟",
+          "بخصوص الطلب CS-48213، تأخر التوصيل. اتصلوا بي على +44 20 7946 0123 أو راسلوني على facilities@example.com",
+        ],
+      };
+
+const useEn = {
+  kicker: "Use cases",
+  title: "Where a grounded knowledge desk does useful work.",
+  lede: "Three patterns, each shown with synthetic questions run through the demo engine when this page was built. The outcomes below — answers, refusals and ticket previews — are exactly what the sandbox produces. No customer, deployment or result is implied.",
+  jump: "On this page",
+  asked: "Synthetic questions and what the demo does with them",
+  answered: "Answered",
+  declined: "Declined — cites nothing",
+  sourcesTitle: "Sources this use case draws on",
+  realTitle: "What a real deployment would add",
+  tryAll: "Ask these in the demo",
+  cases: [
+    {
+      id: "support",
+      t: "Customer support",
+      who: "Customers asking about orders, returns, warranty and service levels.",
+      d: "Most support questions are answered somewhere in published policy. The desk quotes that policy with its reference, so an agent or customer can check the wording — and it declines plainly when the policy is silent, which is the moment a person should take over.",
+      qs: SUPPORT_QS,
+      real: [
+        "A hand-off to a human agent that carries the question and the passages considered",
+        "Content owners for each policy, and a way to retire outdated wording",
+        "Tone and escalation rules agreed with the support team",
+      ],
+    },
+    {
+      id: "internal",
+      t: "Internal knowledge",
+      who: "Account managers, project coordinators and finance staff who need the approved wording.",
+      d: "Staff often answer the same procedural questions from memory. A desk that quotes the current document — billing milestones, warranty exclusions, support hours — keeps the answer consistent, and its refusals show which questions the documents don't yet cover.",
+      qs: INTERNAL_QS,
+      real: [
+        "Internal documents behind sign-in, with permissions per team",
+        "Version history so staff can see when an answer's source changed",
+        "A feedback route for “this answer is out of date”",
+      ],
+    },
+    {
+      id: "operations",
+      t: "Operations intake",
+      who: "Coordinators sorting inbound requests before specialists pick them up.",
+      d: "Incoming messages are classified by written keyword rules into queues, given a priority from urgency words, and grounded in the relevant policy sentence. The result is a structured preview for a person to review — the demo never creates or sends a ticket.",
+      inquiries: OPS_INQUIRIES,
+      inquiryNote: "Contact details in these samples are fictional: example.com is reserved for documentation, and 020 7946 0xxx is a UK range set aside for drama.",
+      real: [
+        "A connection to the helpdesk that only runs after a person approves",
+        "Rules (or a trained classifier) evaluated on a labelled sample of real requests",
+        "PII handling reviewed against the organisation's data-protection obligations",
+      ],
+    },
+  ],
+  ctaTitle: "Have a use case of your own?",
+  ctaText: "The useful first step is usually a short list of real questions and the documents that should answer them. IYC can help you test whether a grounded desk fits.",
+};
+type UseCases = typeof useEn;
+
+const useAr: UseCases = {
+  kicker: "حالات الاستخدام",
+  title: "حيث يؤدي مكتب المعرفة المُسند إلى المصادر عملًا مفيدًا.",
+  lede: "ثلاثة أنماط، يُعرض كل منها بأسئلة تجريبية مرّت عبر محرّك العرض عند بناء هذه الصفحة. النتائج أدناه — الإجابات وحالات الاعتذار ومعاينات التذاكر — هي بالضبط ما تُنتجه البيئة التجريبية. ولا يُلمَّح إلى أي عميل أو تطبيق أو نتيجة.",
+  jump: "في هذه الصفحة",
+  asked: "أسئلة تجريبية وما يفعله العرض بها",
+  answered: "أُجيب عنه",
+  declined: "تم الاعتذار — بلا استشهاد",
+  sourcesTitle: "المصادر التي تعتمد عليها هذه الحالة",
+  realTitle: "ما يضيفه التطبيق الفعلي",
+  tryAll: "اطرح هذه الأسئلة في العرض",
+  cases: [
+    {
+      id: "support",
+      t: "دعم العملاء",
+      who: "عملاء يسألون عن الطلبات والإرجاع والضمان ومستويات الخدمة.",
+      d: "معظم أسئلة الدعم تجد إجابتها في مكان ما من السياسات المنشورة. يقتبس المكتب تلك السياسة مع مرجعها، ليتحقق الموظف أو العميل من الصياغة — ويعتذر بوضوح حين لا تتناول السياسة السؤال، وهي اللحظة التي ينبغي أن يتولى فيها شخص مختص الأمر.",
+      qs: SUPPORT_QS,
+      real: [
+        "تحويل إلى موظف دعم يحمل السؤال والفقرات التي نُظر فيها",
+        "مالك محتوى لكل سياسة، وطريقة لسحب الصياغات القديمة",
+        "قواعد للأسلوب والتصعيد يُتفق عليها مع فريق الدعم",
+      ],
+    },
+    {
+      id: "internal",
+      t: "المعرفة الداخلية",
+      who: "مديرو الحسابات ومنسقو المشاريع وموظفو المالية الذين يحتاجون إلى الصياغة المعتمدة.",
+      d: "كثيرًا ما يجيب الموظفون عن الأسئلة الإجرائية نفسها من الذاكرة. والمكتب الذي يقتبس المستند الحالي — دفعات الفوترة واستثناءات الضمان وساعات الدعم — يُبقي الإجابة متسقة، وتكشف حالات اعتذاره الأسئلة التي لا تغطيها المستندات بعد.",
+      qs: INTERNAL_QS,
+      real: [
+        "مستندات داخلية تتطلب تسجيل الدخول، مع صلاحيات لكل فريق",
+        "سجل إصدارات ليرى الموظفون متى تغيّر مصدر الإجابة",
+        "مسار للملاحظات من نوع «هذه الإجابة قديمة»",
+      ],
+    },
+    {
+      id: "operations",
+      t: "استقبال الطلبات التشغيلية",
+      who: "منسقون يفرزون الطلبات الواردة قبل أن يتسلمها المختصون.",
+      d: "تُصنَّف الرسائل الواردة وفق قواعد كلمات مفتاحية مكتوبة إلى قوائم معالجة، وتُحدَّد أولويتها من كلمات الاستعجال، وتُسند إلى جملة السياسة ذات الصلة. والنتيجة معاينة منظّمة يراجعها شخص مختص — ولا يُنشئ العرض أي تذكرة ولا يرسلها أبدًا.",
+      inquiries: OPS_INQUIRIES,
+      inquiryNote: "بيانات التواصل في هذه النماذج خيالية: النطاق example.com مخصص للتوثيق، والنطاق الهاتفي ‎020 7946 0xxx في المملكة المتحدة مخصص للأعمال الدرامية.",
+      real: [
+        "اتصال بنظام الدعم لا يعمل إلا بعد موافقة شخص مختص",
+        "قواعد (أو مصنِّف مُدرَّب) تُقيَّم على عيّنة موسومة من طلبات حقيقية",
+        "معالجة للبيانات الشخصية تُراجَع وفق التزامات المؤسسة في حماية البيانات",
+      ],
+    },
+  ],
+  ctaTitle: "هل لديك حالة استخدام خاصة بك؟",
+  ctaText: "الخطوة الأولى المفيدة عادةً قائمة قصيرة من الأسئلة الحقيقية والمستندات التي يجب أن تجيب عنها. ويمكن لـ IYC مساعدتك في اختبار ما إذا كان مكتب المعرفة المُسند إلى المصادر مناسبًا.",
+};
+
+export const PRODUCT: Record<Lang, Product> = { en: productEn, ar: productAr };
+export const USE_CASES: Record<Lang, UseCases> = { en: useEn, ar: useAr };

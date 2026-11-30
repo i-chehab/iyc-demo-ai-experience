@@ -18,7 +18,9 @@
     "test:unit": "playwright test --project=unit --trace off",
     "assets": "node scripts/generate-assets.mjs",
     "measure": "node scripts/measure.mjs",
-    "shots": "SHOTS=1 playwright test tests/screenshots.spec.ts --project=shots --trace off"
+    "shots": "SHOTS=1 playwright test tests/screenshots-v2.spec.ts --project=shots --trace off",
+    "captures": "node scripts/capture-ui.mjs",
+    "shots:v1": "SHOTS=1 playwright test tests/screenshots.spec.ts --project=shots --trace off"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "5.3.0",

@@ -1,50 +1,94 @@
 import { COPY, CTA_URL } from "@/content/copy";
 import type { Lang } from "@/content/kb";
+import { CHROME } from "@/content/site/chrome";
 import { LangSwitch } from "@/components/LangSwitch";
 import { Mark } from "@/components/Mark";
+import { SLUG, href, otherLocale, type PageId } from "@/lib/routes";
 
-const other = (l: Lang): Lang => (l === "en" ? "ar" : "en");
+const NAV: Exclude<PageId, "home" | "demo">[] = ["product", "use-cases", "docs", "security", "about"];
 
-export function Header({ locale }: { locale: Lang }) {
+/**
+ * Site header. Plain <a> links (full page loads): informational pages never
+ * prefetch the demo route or its engine. The mobile menu is a native
+ * <details> disclosure, so it works without JavaScript.
+ */
+export function Header({ locale, page }: { locale: Lang; page: PageId }) {
   const C = COPY[locale];
+  const S = CHROME[locale];
+  const to = otherLocale(locale);
+  const links = NAV.map((p) => (
+    <li key={p}>
+      <a href={href(locale, p)} aria-current={p === page ? "page" : undefined}>
+        {S.nav[p]}
+      </a>
+    </li>
+  ));
   return (
     <header className="site-header">
       <div className="wrap header-row">
-        <a className="brand" href="#top" aria-label={`${C.brand} — ${C.brandSub}`}>
+        <a className="brand" href={href(locale, "home")} aria-label={`${C.brand} — ${C.brandSub}`} aria-current={page === "home" ? "page" : undefined}>
           <Mark />
           <span className="brand-name">{C.brand}</span>
           <span className="brand-sub">{C.brandSub}</span>
         </a>
-        <nav className="main-nav" aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main"}>
-          <ul>
-            <li><a href="#assistant">{C.nav.assistant}</a></li>
-            <li><a href="#workflow">{C.nav.workflow}</a></li>
-            <li><a href="#method">{C.nav.method}</a></li>
-            <li><a href="#library">{C.nav.library}</a></li>
-            <li><a href="#business">{C.nav.business}</a></li>
-          </ul>
+        <nav className="main-nav" aria-label={S.navLabel}>
+          <ul>{links}</ul>
         </nav>
         <div className="header-tools">
-          <LangSwitch to={other(locale)} label={C.langSwitch.label} aria={C.langSwitch.aria} />
-          <a className="btn-ink btn-sm header-cta" href={CTA_URL} target="_blank" rel="noopener">
+          <LangSwitch to={to} path={SLUG[page]} label={C.langSwitch.label} aria={C.langSwitch.aria} />
+          <a className="btn-ink btn-sm header-demo" href={href(locale, "demo")} aria-current={page === "demo" ? "page" : undefined}>
+            {S.tryDemo}
+          </a>
+          <a className="btn-quiet btn-sm header-cta" href={CTA_URL} target="_blank" rel="noopener">
             {C.ctaShort}
             <span className="sr-only"> {C.newTab}</span>
           </a>
+          <details className="nav-menu">
+            <summary className="nav-menu-btn">
+              <span aria-hidden="true" className="burger" />
+              {S.menu}
+            </summary>
+            <nav className="nav-menu-panel" aria-label={S.navLabel}>
+              <ul>
+                <li>
+                  <a href={href(locale, "home")} aria-current={page === "home" ? "page" : undefined}>
+                    {S.breadcrumbHome}
+                  </a>
+                </li>
+                {links}
+                <li>
+                  <a href={href(locale, "demo")} aria-current={page === "demo" ? "page" : undefined}>
+                    {S.nav.demo}
+                  </a>
+                </li>
+                <li>
+                  <a href={CTA_URL} target="_blank" rel="noopener">
+                    {C.ctaShort} <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> {C.newTab}</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </details>
         </div>
       </div>
     </header>
   );
 }
 
-/** Bilingual disclosure: always shows both languages, page language first. */
+/**
+ * Bilingual disclosure: always shows both languages, page language first.
+ * Narrow screens show a shorter sentence per language (still both languages).
+ */
 export function Disclosure({ locale }: { locale: Lang }) {
-  const order: Lang[] = [locale, other(locale)];
+  const order: Lang[] = [locale, otherLocale(locale)];
   return (
     <aside className="disclosure" aria-label={COPY[locale].disclosure.label}>
       <div className="wrap disclosure-row">
         {order.map((l, i) => (
           <p key={l} lang={l} dir={l === "ar" ? "rtl" : "ltr"} className={i === 0 ? "disc-primary" : "disc-secondary"}>
-            <span className="disc-tag">{COPY[l].disclosure.tag}</span> {COPY[l].disclosure.text}
+            <span className="disc-tag">{COPY[l].disclosure.tag}</span> <span className="disc-long">{COPY[l].disclosure.text}</span>
+            <span className="disc-short">{COPY[l].disclosure.short}</span>
           </p>
         ))}
       </div>
@@ -67,6 +111,7 @@ export function SectionHead({ id, kicker, title, lede, extra }: { id: string; ki
 
 export function Method({ locale }: { locale: Lang }) {
   const t = COPY[locale].method;
+  const S = CHROME[locale];
   return (
     <section id="method" className="section" aria-labelledby="method-title">
       <div className="wrap">
@@ -87,66 +132,94 @@ export function Method({ locale }: { locale: Lang }) {
               <li key={l}>{l}</li>
             ))}
           </ul>
+          <p className="limits-more">
+            <a className="link-arrow" href={href(locale, "docs")}>
+              {S.nav.docs}
+            </a>{" "}
+            <a className="link-arrow" href={href(locale, "security")}>
+              {S.nav.security}
+            </a>
+          </p>
         </div>
       </div>
     </section>
   );
 }
 
-export function Business({ locale }: { locale: Lang }) {
+/** Closing call to action shared by pages. External link only to the IYC site. */
+export function CtaPanel({ locale, title, text }: { locale: Lang; title: string; text: string }) {
   const C = COPY[locale];
-  const t = C.business;
   return (
-    <section id="business" className="section" aria-labelledby="business-title">
-      <div className="wrap">
-        <SectionHead id="business" kicker={t.kicker} title={t.title} lede={t.lede} />
-        <ul className="use-grid">
-          {t.uses.map((u, i) => (
-            <li key={u.t} className="use-card">
-              <span className="mono use-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{u.t}</h3>
-              <p>{u.d}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="rollout">
-          <h3 className="limits-title">{t.rolloutTitle}</h3>
-          <ul className="check-list">
-            {t.rollout.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="cta-panel">
-          <div>
-            <h3 className="cta-title">{t.ctaTitle}</h3>
-            <p>{t.ctaText}</p>
-          </div>
-          <a className="btn-amber btn-lg" href={CTA_URL} target="_blank" rel="noopener">
-            {C.cta}
-            <span aria-hidden="true" className="arrow"> ↗</span>
-            <span className="sr-only"> {C.newTab}</span>
-          </a>
-        </div>
+    <div className="cta-panel">
+      <div>
+        <h2 className="cta-title">{title}</h2>
+        <p>{text}</p>
       </div>
-    </section>
+      <a className="btn-amber btn-lg" href={CTA_URL} target="_blank" rel="noopener">
+        {C.cta}
+        <span aria-hidden="true" className="arrow"> ↗</span>
+        <span className="sr-only"> {C.newTab}</span>
+      </a>
+    </div>
   );
 }
 
-export function Footer({ locale }: { locale: Lang }) {
+export function Footer({ locale, page }: { locale: Lang; page: PageId }) {
   const C = COPY[locale];
+  const S = CHROME[locale];
+  const F = S.footer;
+  const to = otherLocale(locale);
   return (
     <footer className="site-footer">
-      <div className="wrap footer-row">
-        <div className="footer-brand">
-          <Mark size={22} />
-          <span>{C.brand}</span>
+      <div className="wrap">
+        <div className="footer-grid">
+          <div className="footer-brand-col">
+            <a className="footer-brand" href={href(locale, "home")}>
+              <Mark size={26} />
+              <span>{C.brand}</span>
+            </a>
+            <p className="footer-tagline">{F.tagline}</p>
+          </div>
+          <nav className="footer-nav" aria-label={F.product}>
+            <h2 className="footer-h">{F.product}</h2>
+            <ul>
+              <li><a href={href(locale, "product")}>{S.nav.product}</a></li>
+              <li><a href={href(locale, "use-cases")}>{S.nav["use-cases"]}</a></li>
+              <li><a href={href(locale, "demo")}>{S.nav.demo}</a></li>
+              <li><a href={href(locale, "demo", "#library")}>{F.librarySample}</a></li>
+            </ul>
+          </nav>
+          <nav className="footer-nav" aria-label={F.resources}>
+            <h2 className="footer-h">{F.resources}</h2>
+            <ul>
+              <li><a href={href(locale, "docs", "#getting-started")}>{F.gettingStarted}</a></li>
+              <li><a href={href(locale, "docs", "#scoring")}>{F.glossary}</a></li>
+              <li><a href={href(locale, "docs", "#faq")}>{F.faq}</a></li>
+              <li><a href={href(locale, "security")}>{S.nav.security}</a></li>
+            </ul>
+          </nav>
+          <nav className="footer-nav" aria-label={F.iyc}>
+            <h2 className="footer-h">{F.iyc}</h2>
+            <ul>
+              <li><a href={href(locale, "about")}>{S.nav.about}</a></li>
+              <li>
+                <a href={CTA_URL} target="_blank" rel="noopener">
+                  {F.inquiry} <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> {C.newTab}</span>
+                </a>
+              </li>
+              <li>
+                <span className="footer-lang-label">{F.language}: </span>
+                <LangSwitch to={to} path={SLUG[page]} label={C.langSwitch.label} className="footer-lang" />
+              </li>
+            </ul>
+          </nav>
         </div>
-        <div className="footer-text">
-          <p>{C.footer.line}</p>
-          <p className="muted">{C.footer.fonts}</p>
+        <div className="footer-base">
+          <p>{F.lastLine}</p>
+          <p className="muted">{F.fonts}</p>
+          <a href="#top" className="link-arrow">{F.top}</a>
         </div>
-        <a href="#top" className="link-arrow">{C.footer.top}</a>
       </div>
     </footer>
   );

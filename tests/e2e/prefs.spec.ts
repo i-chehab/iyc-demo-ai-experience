@@ -2,9 +2,9 @@ import { askQuestion, expect, lastBot, test } from "./helpers";
 
 test("language switch keeps the section, remembers the locale and the root redirects to it", async ({ page, errors }) => {
   void errors;
-  await page.goto("/en/#workflow");
+  await page.goto("/en/demo/#workflow");
   await page.getByRole("link", { name: "اقرأ هذه الصفحة بالعربية" }).click();
-  await expect(page).toHaveURL(/\/ar\/#workflow$/);
+  await expect(page).toHaveURL(/\/ar\/demo\/#workflow$/);
   expect(await page.evaluate(() => localStorage.getItem("orrery:locale"))).toBe("ar");
   await page.goto("/");
   await expect(page).toHaveURL(/\/ar\/$/);
@@ -18,7 +18,7 @@ test("root redirects to English by default", async ({ page, errors }) => {
 
 test("display preferences persist across reloads", async ({ page, errors }) => {
   void errors;
-  await page.goto("/en/");
+  await page.goto("/en/demo/");
   await askQuestion(page, "How long does delivery take?");
   await expect(page.locator(".trace")).toBeVisible();
   await page.getByRole("button", { name: "Display options" }).click();
@@ -31,21 +31,21 @@ test("display preferences persist across reloads", async ({ page, errors }) => {
 
 test("?q= deep link asks once and is removed from the URL", async ({ page, errors }) => {
   void errors;
-  await page.goto("/en/?q=" + encodeURIComponent("What does the Care Plan include?"));
+  await page.goto("/en/demo/?q=" + encodeURIComponent("What does the Care Plan include?"));
   await expect(lastBot(page)).toHaveAttribute("data-kind", "answer");
-  await expect(page).toHaveURL(/\/en\/$/);
+  await expect(page).toHaveURL(/\/en\/demo\/$/);
 });
 
 test("hash deep link opens a library passage", async ({ page, errors }) => {
   void errors;
-  await page.goto("/en/#kb-06-3");
+  await page.goto("/en/demo/#kb-06-3");
   await expect(page.locator("#kb-06-3")).toBeVisible();
   await expect(page.locator("#kb-06")).toBeVisible();
 });
 
 test("knowledge map: selecting a document asks its question and lights the cited node", async ({ page, errors }) => {
   void errors;
-  await page.goto("/en/");
+  await page.goto("/en/demo/");
   await page.getByRole("button", { name: "Pause motion" }).click();
   await page.locator('.node[data-doc="kb-07"]').click();
   await expect(lastBot(page)).toHaveAttribute("data-kind", "answer");
@@ -55,7 +55,7 @@ test("knowledge map: selecting a document asks its question and lights the cited
 
 test("knowledge map animates, and stops when paused", async ({ page, errors }) => {
   void errors;
-  await page.goto("/en/");
+  await page.goto("/en/demo/");
   const angle = () => page.locator(".orrery").evaluate((el) => (el as HTMLElement).style.getPropertyValue("--r2"));
   const a1 = await angle();
   await page.waitForTimeout(600);
@@ -71,7 +71,7 @@ test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("map does not auto-rotate and the toggle is disabled", async ({ page, errors }) => {
     void errors;
-    await page.goto("/en/");
+    await page.goto("/en/demo/");
     const angle = () => page.locator(".orrery").evaluate((el) => (el as HTMLElement).style.getPropertyValue("--r2"));
     const a1 = await angle();
     await page.waitForTimeout(700);
@@ -109,7 +109,7 @@ test("read-aloud: only after opting in, and only on click", async ({ page, error
       },
     });
   });
-  await page.goto("/en/");
+  await page.goto("/en/demo/");
   await askQuestion(page, "How long does delivery take?");
   await expect(lastBot(page).getByRole("button", { name: "Listen" })).toHaveCount(0);
   await page.getByRole("button", { name: "Display options" }).click();
@@ -135,7 +135,7 @@ test("read-aloud unsupported: no Listen buttons, explanatory note", async ({ pag
     delete (window as unknown as Record<string, unknown>).SpeechSynthesisUtterance;
     Object.defineProperty(window, "speechSynthesis", { value: undefined, configurable: true });
   });
-  await page.goto("/en/");
+  await page.goto("/en/demo/");
   await page.evaluate(() => {
     delete (window as unknown as Record<string, unknown>).speechSynthesis;
   });

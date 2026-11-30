@@ -2,7 +2,7 @@ import { askQuestion, expect, lastBot, test } from "./helpers";
 
 test.describe("English page", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/en/");
+    await page.goto("/en/demo/");
   });
 
   test("renders with bilingual disclosure and simulated-engine label", async ({ page, errors }) => {
@@ -149,7 +149,7 @@ test.describe("English page", () => {
 test.describe("Arabic page", () => {
   test("RTL layout, Arabic copy and Arabic answers", async ({ page, errors }) => {
     void errors;
-    await page.goto("/ar/");
+    await page.goto("/ar/demo/");
     await expect(page.locator("html")).toHaveAttribute("lang", "ar");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("إجابات تُظهر مصادرها.");
@@ -165,7 +165,7 @@ test.describe("Arabic page", () => {
 
   test("Arabic workflow sample produces an Arabic draft", async ({ page, errors }) => {
     void errors;
-    await page.goto("/ar/");
+    await page.goto("/ar/demo/");
     await page.locator('.sample[lang="ar"]').last().click();
     await page.getByRole("button", { name: "صنّف وأعدّ المسودة" }).click();
     await expect(page.locator(".ticket")).toHaveAttribute("data-ready", "true");

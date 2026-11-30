@@ -4,7 +4,7 @@ import { askQuestion, expect, lastBot, test } from "./helpers";
 // with WebGL disabled to confirm nothing depends on it.
 test("works with WebGL disabled", async ({ page, errors }) => {
   void errors;
-  await page.goto("/en/");
+  await page.goto("/en/demo/");
   const gl = await page.evaluate(() => {
     const c = document.createElement("canvas");
     return !!(c.getContext("webgl") || c.getContext("webgl2"));

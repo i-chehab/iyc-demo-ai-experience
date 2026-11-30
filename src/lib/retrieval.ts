@@ -10,17 +10,17 @@
 import { KB, PASSAGES, type KbDoc, type Lang, type Passage } from "@/content/kb";
 import { detectLang, isGreeting, sentences, terms } from "@/lib/text";
 
-const K1 = 1.2;
-const B = 0.75;
-const W_TITLE = 2;
-const W_HEADING = 1.5;
+export const K1 = 1.2;
+export const B = 0.75;
+export const W_TITLE = 2;
+export const W_HEADING = 1.5;
 
 /** Minimum IDF-weighted share of the question that the top passage must cover. */
 export const COVERAGE_THRESHOLD = 0.55;
 /** Minimum BM25 score of the top passage. */
 export const SCORE_THRESHOLD = 1.6;
 /** A second passage is cited only if it scores at least this share of the first. */
-const SECOND_RATIO = 0.85;
+export const SECOND_RATIO = 0.85;
 
 interface IndexedPassage {
   doc: KbDoc;

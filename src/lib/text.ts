@@ -111,7 +111,7 @@ export function isStop(norm: string, lang: Lang): boolean {
  * Concepts: a hand-written synonym list. Each surface form maps to a shared
  * concept token (prefixed "§"). Applied identically to passages and queries.
  */
-const CONCEPTS: Record<string, string[]> = {
+export const CONCEPTS: Record<string, string[]> = {
   deliver: ["deliver", "delivery", "delivered", "deliveries", "ship", "shipping", "shipped", "shipment", "arrive", "arrives", "arrived", "arrival", "توصيل", "التوصيل", "يوصل", "شحن", "الشحن", "تسلم", "يصل", "تصل", "وصل", "وصلت", "وصول"],
   return: ["return", "returns", "returned", "returning", "إرجاع", "الإرجاع", "ارجاع", "ارجع", "إرجاعها", "إرجاعهما", "استرجاع", "نرجع"],
   refund: ["refund", "refunds", "refunded", "reimburse", "استرداد", "استرجاع المبلغ", "المبلغ"],

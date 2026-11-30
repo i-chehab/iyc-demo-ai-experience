@@ -144,6 +144,7 @@ export function Assistant({ locale }: { locale: Lang }) {
             <span className="live-dot" aria-hidden="true" />
             {t.conversation}
           </h3>
+          <span className="console-sim mono">{t.simShort}</span>
           <div className="console-actions">
             <button
               type="button"
@@ -459,7 +460,7 @@ function Trace({ q, a, locale }: { q: string; a: Answer; locale: Lang }) {
         <div className="meter-head">
           <span>{t.coverage}</span>
           <span className="mono">
-            {pct}% <span className="muted">/ {t.threshold} {need}%</span>
+            {pct}% <span className="muted meter-need">/ {t.threshold} {need}%</span>
           </span>
         </div>
         <div

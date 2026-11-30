@@ -1,0 +1,42 @@
+{
+  "en-answer": {
+    "file": "en-answer.webp",
+    "width": 1200,
+    "height": 974
+  },
+  "en-trace": {
+    "file": "en-trace.webp",
+    "width": 926,
+    "height": 678
+  },
+  "en-refusal": {
+    "file": "en-refusal.webp",
+    "width": 1200,
+    "height": 1687
+  },
+  "en-ticket": {
+    "file": "en-ticket.webp",
+    "width": 1200,
+    "height": 2252
+  },
+  "ar-answer": {
+    "file": "ar-answer.webp",
+    "width": 1200,
+    "height": 941
+  },
+  "ar-trace": {
+    "file": "ar-trace.webp",
+    "width": 926,
+    "height": 756
+  },
+  "ar-refusal": {
+    "file": "ar-refusal.webp",
+    "width": 1200,
+    "height": 1630
+  },
+  "ar-ticket": {
+    "file": "ar-ticket.webp",
+    "width": 1200,
+    "height": 2383
+  }
+}
