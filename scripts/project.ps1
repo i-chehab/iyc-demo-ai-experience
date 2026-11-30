@@ -146,7 +146,7 @@ function Cmd-Dev {
 function Cmd-Shots {
   Ensure-Deps; Ensure-Build
   $env:SHOTS = '1'
-  Pn @('exec', 'playwright', 'test', 'tests/screenshots.spec.ts', '--project=shots', '--trace', 'off')
+  Pn @('exec', 'playwright', 'test', 'tests/screenshots-v2.spec.ts', '--project=shots', '--trace', 'off')
 }
 
 function Cmd-Clean {

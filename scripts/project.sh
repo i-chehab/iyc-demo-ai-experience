@@ -17,7 +17,7 @@
 #   test      install Playwright Chromium if needed, then run all tests (builds first if ./out is missing)
 #   preview   build if needed, then serve ./out on http://$HOST:$PORT (Ctrl+C to stop)
 #   dev       Next.js dev server on port 4178
-#   shots     regenerate docs/screenshots
+#   shots     regenerate docs/screenshots/commercial-v2
 #   clean     remove .next, out, test-results
 #   all       clone/update + install + check + build + test
 #

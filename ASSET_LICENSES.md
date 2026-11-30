@@ -29,7 +29,9 @@ ship inside each package (`node_modules/@fontsource/<family>/LICENSE`).
 | `public/favicon.svg` | Hand-written SVG (orbit mark) | Original work for this demo |
 | `public/og-en.png`, `public/og-ar.png` (1200×630) | `scripts/generate-assets.mjs`: an HTML/SVG template with a procedurally drawn orrery, rendered by headless Chromium (Playwright) using the fonts above | Original work for this demo |
 | `public/icon-192.png`, `public/icon-512.png`, `public/apple-icon.png` | Same script; rasterises `favicon.svg` | Original work for this demo |
-| `docs/screenshots/*.png` | `pnpm shots` (Playwright screenshots of the built site) | Original work for this demo |
+| `docs/screenshots/*.png` (v1) | `pnpm shots:v1` (Playwright screenshots of the original single-page site, 2026-11-29) | Original work for this demo |
+| `docs/screenshots/commercial-v2/*.png` | `pnpm shots` (Playwright screenshots of the multi-page site, 2026-11-30) | Original work for this demo |
+| `public/captures/{en,ar}-{answer,trace,refusal,ticket}.webp` | `pnpm captures` (`scripts/capture-ui.mjs`): Playwright element screenshots of this repository's own demo, showing only fictional Calder & Sand content, downscaled and encoded to WebP with the locally installed ImageMagick (`convert`, libwebp 1.3.2). Added 2026-11-30 | Original work for this demo; no third-party content |
 
 Regenerate the images with:
 
@@ -38,6 +40,19 @@ pnpm assets
 ```
 
 The images are computer-rendered graphics. None of them is presented as photography.
+
+## Commercial site additions (v2, 2026-11-30)
+
+No new dependencies, fonts, stock images, icons, illustrations, downloads or generated imagery were added.
+
+- **Static knowledge map, flow diagram, labels and tables** on the informational pages are drawn at build time
+  with inline SVG/HTML/CSS from the knowledge base in `src/components/site/Diagrams.tsx` (original work).
+- **Product previews** (answers, refusals, ticket outcomes, masking examples) are HTML produced by running this
+  repository's own engine at build time (`src/components/site/Previews.tsx`) — not images.
+- **UI captures** are listed in the table above.
+- Sample contact details are fictional and use reserved ranges: `example.com` (reserved for documentation by
+  RFC 2606) and `020 7946 0xxx` (a UK number range Ofcom sets aside for drama). Names such as "Dana Reyes" are
+  invented.
 
 ## In-page graphics
 

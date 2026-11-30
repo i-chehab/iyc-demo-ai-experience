@@ -26,6 +26,6 @@ export default defineConfig({
       testMatch: /e2e\/fallback\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], launchOptions: { args: ["--disable-webgl", "--disable-webgl2", "--disable-3d-apis"] } },
     },
-    { name: "shots", testMatch: /screenshots\.spec\.ts/ },
+    { name: "shots", testMatch: /screenshots(-v2)?\.spec\.ts/ },
   ],
 });

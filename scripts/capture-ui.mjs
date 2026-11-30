@@ -51,7 +51,7 @@ for (const locale of ["en", "ar"]) {
   };
 
   await ask(Q[locale].answer);
-  await shot("answer", page.locator(".assistant-grid"));
+  await shot("answer", page.locator(".console"));
   await shot("trace", page.locator(".trace"));
   await ask(Q[locale].refusal);
   await shot("refusal", page.locator(".console"));

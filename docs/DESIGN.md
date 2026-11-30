@@ -1,5 +1,39 @@
 # Design notes — Orrery
 
+## Commercial site (v2, 2026-11-30)
+
+The single-page demo became a seven-page bilingual product site with the sandbox at `/{locale}/demo/`.
+
+- **Information architecture.** Home → Product → Use cases → How it works (docs) → Security & privacy → About,
+  plus the demo. The header has real page navigation (with `aria-current`), an "Open the demo" button, the
+  language switch and the IYC link; under 1000 px the links move into a native `<details>` menu that works
+  without JavaScript. The footer is a site map. Links are plain `<a>` (full page loads), so informational
+  pages never prefetch the demo route or its engine.
+- **Honesty system.** Four small labels, used consistently: *In the demo* (teal, filled) for implemented
+  behaviour, *Simulated* (teal outline) on anything produced by the engine, *Fictional* for Calder & Sand, and
+  *Illustrative — not implemented* (brass, dashed) for production needs and future ideas. Comparison tables
+  tint the "production would need" column. The bilingual disclosure now reads "IYC self-initiated concept",
+  states "not client work and not a product on sale", and is on every page.
+- **Evidence over decoration.** Previews are produced by the real engine at build time, so every quote on a
+  marketing page is exactly what the demo answers (an e2e test checks each quote against its passage). Visuals
+  are the static SVG knowledge map (drawn from the knowledge base), an HTML/CSS step flow that mirrors in RTL,
+  and real WebP captures of the demo UI on the product page. No 3D, stock imagery or generated photography.
+- **Editorial layouts, not card grids.** Hero with a live-looking (static) console; a three-step flow on a
+  rule line; numbered use-case rows; two-column splits that alternate; spec tables read from code; a docs page
+  with a sticky contents column; FAQ as native disclosures.
+- **Mobile density.** The disclosure shows a short sentence per language under 760 px (both languages stay
+  visible); the header collapses to brand + language + menu; the demo console shows a compact "Simulated · not a
+  live model" pill in its toolbar so the label stays with the conversation when the section badge scrolls away;
+  suggestion chips become one horizontally scrollable row; answer text and padding are tightened. The sticky
+  header background is now opaque enough that content doesn't show through.
+- **Direction.** All new layout uses logical properties; reading-direction arrows switch (→ / ←); references
+  such as `KB-04 §2`, percentages and code are isolated with `<bdi>`/`dir="ltr"` inside Arabic text.
+- **Fixes found in review.** Arabic words inside a monospaced, letter-spaced run (the trace meter's "needed"
+  label) lost their joining; that label now uses the Arabic sans with no tracking.
+
+The sections below describe the demo and are unchanged except where noted.
+
+
 ## Identity
 
 - **Fictional client:** Calder & Sand (Arabic: «كالدر وساند»), a workspace furniture and fit-out company.
@@ -7,7 +41,7 @@
   verify by eye, and typical of what a business would put behind an assistant.
 - **Assistant:** *Orrery* (Arabic: «مدار», "orbit"). An orrery is a mechanical model whose moving parts
   you can see. That fits an assistant whose reasoning is inspectable.
-- **Concept-demo disclosure** sits directly under the header on every page, in both languages at
+- **Concept disclosure** ("IYC self-initiated concept") sits directly under the header on every page, in both languages at
   once (page language first). It repeats in the engine badge, the "How it works" limits list,
   the ticket stamp and the footer.
 
@@ -89,12 +123,13 @@ sent.
 
 ## State
 
-- Locale: in the URL (`/en/`, `/ar/`), remembered in `localStorage` when switched; `/` redirects to it.
-  The switch keeps the current `#section`.
+- Locale: in the URL (`/en/…`, `/ar/…`), remembered in `localStorage` when switched; `/` redirects to it.
+  The switch keeps the current page and `#section`.
 - Display preferences (trace, read-aloud buttons, motion): `localStorage`.
 - Conversation: `sessionStorage` (this tab only). Only the question strings are stored, and answers are
   recomputed deterministically.
-- Deep links: `?q=…` asks once and is removed from the URL. `#kb-03-2` opens a library passage.
+- Deep links: `/{locale}/demo/?q=…` asks once and is removed from the URL. `/{locale}/demo/#kb-03-2` opens a
+  library passage. The pre-v2 forms on `/{locale}/` are forwarded to the demo.
 - All storage access is wrapped in try/catch, so the demo works with storage blocked.
 
 ## Known trade-offs

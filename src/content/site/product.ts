@@ -22,7 +22,7 @@ const productEn = {
       t: "Cited answers",
       d: "An answer is one or two whole sentences copied from the best passage, followed by a numbered citation. The citation focuses a source card with the full passage and highlighted matched words; “Open in library” jumps to the same passage in the document library. A second source is cited only when it scores within 85% of the first.",
       shot: "answer" as CaptureId,
-      alt: "A quoted answer about chair warranties with a citation badge, next to the source card showing the full passage from KB-03.",
+      alt: "The conversation console, labelled simulated, showing a question about chair warranties and the answer quoted from the library with its citation number.",
     },
     {
       id: "refusal",
@@ -107,7 +107,7 @@ const productAr: Product = {
       t: "إجابات موثّقة",
       d: "الإجابة جملة أو جملتان كاملتان منسوختان من أفضل فقرة، يليهما رقم المرجع. يركّز زر المرجع على بطاقة المصدر التي تعرض الفقرة كاملة مع إبراز الكلمات المطابقة، ويأخذك «افتح في المكتبة» إلى الفقرة نفسها في مكتبة المستندات. ولا يُستشهد بمصدر ثانٍ إلا إذا بلغت درجته 85% من درجة الأول.",
       shot: "answer" as CaptureId,
-      alt: "إجابة مقتبسة عن ضمان الكراسي مع رقم المرجع، وبجانبها بطاقة المصدر التي تعرض الفقرة كاملة من KB-03.",
+      alt: "لوحة المحادثة، وعليها وسم المحاكاة، تعرض سؤالًا عن ضمان الكراسي والإجابة المقتبسة من المكتبة مع رقم المرجع.",
     },
     {
       id: "refusal",

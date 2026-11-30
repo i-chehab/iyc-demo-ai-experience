@@ -1,5 +1,5 @@
 /**
- * Representative screenshots → docs/screenshots/. Run with `pnpm shots`
+ * Original (v1) screenshots → docs/screenshots/. Run with `pnpm shots:v1`
  * after `pnpm build`. Skipped unless SHOTS=1.
  */
 import { chromium, devices, expect, test, type Browser, type Page } from "@playwright/test";
@@ -31,7 +31,7 @@ async function freeze(page: Page) {
 test("desktop EN", async ({ browser }) => {
   const ctx = await browser.newContext(DESK);
   const page = await ctx.newPage();
-  await page.goto("/en/");
+  await page.goto("/en/demo/");
   await page.evaluate(() => document.fonts.ready);
   await freeze(page);
   await page.screenshot({ path: `${DIR}/01-en-desktop-hero.png` });
@@ -56,7 +56,7 @@ test("desktop EN", async ({ browser }) => {
 test("desktop AR", async ({ browser }) => {
   const ctx = await browser.newContext(DESK);
   const page = await ctx.newPage();
-  await page.goto("/ar/");
+  await page.goto("/ar/demo/");
   await page.evaluate(() => document.fonts.ready);
   await freeze(page);
   await page.locator('.node[data-doc="kb-05"]').click();
@@ -82,7 +82,7 @@ test("mobile", async ({ browser }) => {
   for (const locale of ["en", "ar"] as const) {
     const ctx = await browser.newContext({ ...devices["Pixel 7"] });
     const page = await ctx.newPage();
-    await page.goto(`/${locale}/`);
+    await page.goto(`/${locale}/demo/`);
     await page.evaluate(() => document.fonts.ready);
     await freeze(page);
     if (locale === "en") {
@@ -101,7 +101,7 @@ test("mobile", async ({ browser }) => {
 test("320px library", async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 320, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
-  await page.goto("/en/#kb-02-3");
+  await page.goto("/en/demo/#kb-02-3");
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(600);
   await scrollToSection(page, "library");
@@ -116,7 +116,7 @@ test("no-WebGL + reduced-motion fallback", async () => {
     b = await chromium.launch({ args: ["--disable-webgl", "--disable-webgl2", "--disable-3d-apis"] });
     const ctx = await b.newContext({ ...DESK, reducedMotion: "reduce", baseURL: test.info().project.use.baseURL });
     const page = await ctx.newPage();
-    await page.goto("/en/");
+    await page.goto("/en/demo/");
     await page.evaluate(() => document.fonts.ready);
     await page.locator('.node[data-doc="kb-04"]').click();
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior }));
