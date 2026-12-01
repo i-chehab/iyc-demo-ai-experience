@@ -8,7 +8,8 @@ services or downloaded 3D models are used.
 
 All fonts are installed as pinned `@fontsource/*` npm packages and bundled into the static export. The
 licence and copyright lines below were read from each package's `LICENSE` / `package.json` in
-`node_modules` at version 5.3.0.
+`node_modules` at version 5.3.0. Verbatim copies of those `LICENSE` files ship with the site in
+`public/licenses/`.
 
 | Family | npm package | Licence | Copyright (from package LICENSE) | Used for |
 | --- | --- | --- | --- | --- |
