@@ -8,7 +8,7 @@ import type { Lang } from "@/content/kb";
 const homeEn = {
   kicker: "Knowledge desk · IYC self-initiated concept",
   title: "From approved knowledge to accountable action.",
-  lede: "Orrery is a concept for a knowledge desk that answers only from documents an organisation has approved, quotes the passage it relied on, declines when those documents are silent, and prepares work for a person to approve. This site shows it running on the library of Calder & Sand, a fictional workspace company.",
+  lede: "Quirell is a concept for a knowledge desk that answers only from documents an organisation has approved, quotes the passage it relied on, declines when those documents are silent, and prepares work for a person to approve. This site shows it running on the library of Calder & Sand, a fictional workspace company.",
   primary: "Open the interactive demo",
   secondary: "How it works",
   previewQ: "How long is the warranty on chairs?",
@@ -20,7 +20,7 @@ const homeEn = {
   ],
   flowKicker: "Knowledge → answer → action",
   flowTitle: "Three steps, each one you can check",
-  flowLede: "Most assistants hide the path from question to answer. Orrery keeps every step visible, so a reviewer can see what was used and why.",
+  flowLede: "Most assistants hide the path from question to answer. Quirell keeps every step visible, so a reviewer can see what was used and why.",
   flow: [
     { k: "01", t: "Approved knowledge", d: "A small, reviewed library is the only source. Every passage has a stable reference, such as KB-04 §2, that answers and tickets point back to.", tag: "10 documents · 26 passages" },
     { k: "02", t: "Cited answer", d: "Answers are whole sentences copied from the best-matching passage, with the citation attached. When the passage covers too little of the question, the desk declines instead of guessing.", tag: "Quoted, never paraphrased" },
@@ -61,14 +61,14 @@ const homeEn = {
   secText: "Questions and inquiries are processed by JavaScript in your browser. This site makes no request with them, uses no microphone, and keeps the conversation only in this tab's session storage. Masking is pattern-based and limited. The security page sets out exactly what the demo does — and, separately, what a production deployment would need.",
   secLink: "Read the security & privacy notes",
   ctaTitle: "Considering a grounded assistant or workflow automation?",
-  ctaText: "Orrery is not for sale. It is a way to show the behaviour we think matters. IYC can help you decide what to automate, what to keep human, and how to prove it works.",
+  ctaText: "Quirell is not for sale. It is a way to show the behaviour we think matters. IYC can help you decide what to automate, what to keep human, and how to prove it works.",
 };
 type Home = typeof homeEn;
 
 const homeAr: Home = {
   kicker: "مكتب معرفة · مفهوم بمبادرة ذاتية من IYC",
   title: "من المعرفة المعتمدة إلى إجراء يمكن مساءلته.",
-  lede: "«مدار» مفهوم لمكتب معرفة لا يجيب إلا من المستندات التي اعتمدتها المؤسسة، ويقتبس الفقرة التي استند إليها، ويعتذر حين لا تتناول تلك المستندات السؤال، ويُعدّ العمل ليوافق عليه شخص مختص. يعرض هذا الموقع المفهوم وهو يعمل على مكتبة «كالدر وساند»، وهي شركة خيالية لتجهيز بيئات العمل.",
+  lede: "Quirell مفهوم لمكتب معرفة لا يجيب إلا من المستندات التي اعتمدتها المؤسسة، ويقتبس الفقرة التي استند إليها، ويعتذر حين لا تتناول تلك المستندات السؤال، ويُعدّ العمل ليوافق عليه شخص مختص. يعرض هذا الموقع المفهوم وهو يعمل على مكتبة «كالدر وساند»، وهي شركة خيالية لتجهيز بيئات العمل.",
   primary: "افتح العرض التفاعلي",
   secondary: "آلية العمل",
   previewQ: "ما مدة الضمان على الكراسي؟",
@@ -80,7 +80,7 @@ const homeAr: Home = {
   ],
   flowKicker: "المعرفة ← الإجابة ← الإجراء",
   flowTitle: "ثلاث خطوات، يمكنك التحقق من كل منها",
-  flowLede: "تُخفي معظم المساعدات الطريق من السؤال إلى الإجابة. أما «مدار» فيُبقي كل خطوة ظاهرة، ليرى المراجع ما الذي استُخدم ولماذا.",
+  flowLede: "تُخفي معظم المساعدات الطريق من السؤال إلى الإجابة. أما Quirell فيُبقي كل خطوة ظاهرة، ليرى المراجع ما الذي استُخدم ولماذا.",
   flow: [
     { k: "01", t: "معرفة معتمدة", d: "مكتبة صغيرة خضعت للمراجعة هي المصدر الوحيد. لكل فقرة مرجع ثابت مثل KB-04 §2 تعود إليه الإجابات والتذاكر.", tag: "10 مستندات · 26 فقرة" },
     { k: "02", t: "إجابة موثّقة", d: "الإجابات جمل كاملة منسوخة من الفقرة الأكثر تطابقًا، ومعها مرجعها. وإذا غطّت الفقرة جزءًا ضئيلًا من السؤال، يعتذر المكتب بدلًا من التخمين.", tag: "اقتباس حرفي، بلا إعادة صياغة" },
@@ -121,17 +121,17 @@ const homeAr: Home = {
   secText: "تُعالَج الأسئلة والاستفسارات بلغة JavaScript داخل متصفحك. لا يُجري هذا الموقع أي طلب شبكي يتضمنها، ولا يستخدم الميكروفون، ولا يحتفظ بالمحادثة إلا في ذاكرة الجلسة لهذا التبويب. والإخفاء قائم على الأنماط ومحدود. تشرح صفحة الأمان بدقة ما يفعله العرض، ثم توضّح بشكل منفصل ما تحتاجه النسخة الفعلية.",
   secLink: "اقرأ ملاحظات الأمان والخصوصية",
   ctaTitle: "هل تفكّر في مساعد مُسند إلى المصادر أو في أتمتة سير العمل؟",
-  ctaText: "«مدار» ليس معروضًا للبيع، بل وسيلة لإظهار السلوك الذي نراه مهمًا. يمكن لـ IYC مساعدتك في تحديد ما يُؤتمت وما يبقى بيد الإنسان، وكيف تُثبت أن الحل يعمل.",
+  ctaText: "Quirell ليس معروضًا للبيع، بل وسيلة لإظهار السلوك الذي نراه مهمًا. يمكن لـ IYC مساعدتك في تحديد ما يُؤتمت وما يبقى بيد الإنسان، وكيف تُثبت أن الحل يعمل.",
 };
 
 const aboutEn = {
   kicker: "About",
   title: "A concept that is plain about what it is.",
-  lede: "Orrery is a self-initiated IYC concept. Nobody commissioned it, nobody uses it in production, and it is not for sale. It exists to make one idea tangible: an assistant earns trust by showing its sources and by declining when it has none.",
+  lede: "Quirell is a self-initiated IYC concept. Nobody commissioned it, nobody uses it in production, and it is not for sale. It exists to make one idea tangible: an assistant earns trust by showing its sources and by declining when it has none.",
   whyTitle: "Why IYC built it",
   why: [
     "Conversations about AI assistants tend to start with what a model can say. We think they should start with what an organisation is prepared to stand behind. A knowledge desk that can only quote approved text, and says so, is easier to review, easier to test and easier to explain to the people who will rely on it.",
-    "We built Orrery small on purpose. The whole engine is under a thousand lines of deterministic TypeScript and the library fits on a few pages. That makes it possible to check every answer by hand, which is the habit we would want any real deployment to keep.",
+    "We built Quirell small on purpose. The whole engine is under a thousand lines of deterministic TypeScript and the library fits on a few pages. That makes it possible to check every answer by hand, which is the habit we would want any real deployment to keep.",
   ],
   companyTitle: "Calder & Sand, the fictional company",
   company: [
@@ -146,7 +146,7 @@ const aboutEn = {
     { t: "Keep people in charge", d: "Workflow output is a preview awaiting review. Nothing is created, sent or decided automatically." },
     { t: "Publish the limits", d: "Thresholds, rules and known failure modes are documented in the same place as the features." },
   ],
-  notTitle: "What Orrery is not",
+  notTitle: "What Quirell is not",
   not: [
     "Not a product or service you can buy, subscribe to or sign up for — so there is no pricing and no account.",
     "Not client work, and not a case study: no customer, result, metric or testimonial is implied.",
@@ -169,13 +169,13 @@ const aboutEn = {
 type About = typeof aboutEn;
 
 const aboutAr: About = {
-  kicker: "عن مدار",
+  kicker: "عن Quirell",
   title: "مفهوم يصرّح بوضوح بما هو عليه.",
-  lede: "«مدار» مفهوم بمبادرة ذاتية من IYC. لم يطلبه أحد، ولا يستخدمه أحد في بيئة إنتاج، وليس معروضًا للبيع. وُجد ليجسّد فكرة واحدة: يكسب المساعد الثقة حين يُظهر مصادره، وحين يعتذر إذا لم تكن لديه مصادر.",
+  lede: "Quirell مفهوم بمبادرة ذاتية من IYC. لم يطلبه أحد، ولا يستخدمه أحد في بيئة إنتاج، وليس معروضًا للبيع. وُجد ليجسّد فكرة واحدة: يكسب المساعد الثقة حين يُظهر مصادره، وحين يعتذر إذا لم تكن لديه مصادر.",
   whyTitle: "لماذا بنته IYC",
   why: [
     "تبدأ النقاشات حول المساعدات الذكية عادةً بما يستطيع النموذج قوله. ونرى أنها ينبغي أن تبدأ بما تستعد المؤسسة لتحمّل مسؤوليته. فمكتب المعرفة الذي لا يقتبس إلا نصًا معتمدًا، ويصرّح بذلك، أسهل في المراجعة والاختبار، وأسهل في شرحه لمن سيعتمدون عليه.",
-    "بنينا «مدار» صغيرًا عن قصد. فالمحرّك كله أقل من ألف سطر من شيفرة TypeScript الحتمية، والمكتبة تتسع لبضع صفحات. وهذا يتيح التحقق من كل إجابة يدويًا، وهي العادة التي نريد لأي تطبيق فعلي أن يحافظ عليها.",
+    "بنينا Quirell صغيرًا عن قصد. فالمحرّك كله أقل من ألف سطر من شيفرة TypeScript الحتمية، والمكتبة تتسع لبضع صفحات. وهذا يتيح التحقق من كل إجابة يدويًا، وهي العادة التي نريد لأي تطبيق فعلي أن يحافظ عليها.",
   ],
   companyTitle: "«كالدر وساند»، الشركة الخيالية",
   company: [
@@ -190,7 +190,7 @@ const aboutAr: About = {
     { t: "يُبقي القرار للإنسان", d: "مُخرجات سير العمل معاينة بانتظار المراجعة. لا شيء يُنشأ أو يُرسل أو يُقرَّر تلقائيًا." },
     { t: "ينشر حدوده", d: "العتبات والقواعد وحالات الإخفاق المعروفة موثّقة في المكان نفسه الذي تُوثّق فيه الميزات." },
   ],
-  notTitle: "ما ليس عليه «مدار»",
+  notTitle: "ما ليس عليه Quirell",
   not: [
     "ليس منتجًا أو خدمة يمكن شراؤها أو الاشتراك فيها أو التسجيل بها — لذلك لا أسعار ولا حسابات.",
     "ليس عملًا لعميل ولا دراسة حالة: لا يُلمَّح إلى أي عميل أو نتيجة أو مؤشر أو شهادة.",

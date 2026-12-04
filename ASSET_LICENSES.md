@@ -67,7 +67,7 @@ renders or GLB models exist in this repository.
 
 ## Content
 
-The company "Calder & Sand", the assistant names "Orrery" / «مدار», every knowledge-base document,
+The company "Calder & Sand", the assistant names "Quirell", every knowledge-base document,
 sample inquiry and order number are fictional and were written for this demo (`src/content/`).
 
 ## Software dependencies (not assets, listed for completeness)

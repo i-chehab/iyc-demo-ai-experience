@@ -74,19 +74,19 @@ function orrerySvg(labels, cited, rtl) {
 function ogHtml(lang) {
   const ar = lang === "ar";
   const labels = ar
-    ? ["الدعم", "عن مدار", "التوصيل", "الإرجاع", "الضمان", "الفواتير", "المشاريع", "العناية", "المواد", "التصميم"]
+    ? ["الدعم", "عن Quirell", "التوصيل", "الإرجاع", "الضمان", "الفواتير", "المشاريع", "العناية", "المواد", "التصميم"]
     : ["SUPPORT", "ABOUT", "DELIVERY", "RETURNS", "WARRANTY", "BILLING", "PROJECTS", "CARE", "MATERIALS", "DESIGN"];
   const t = ar
     ? {
         kicker: "عرض مفاهيمي من IYC",
         title: "إجابات تُظهر مصادرها.",
-        sub: "«مدار» — مساعد معرفي ثنائي اللغة لشركة خيالية. يقتبس من مستنداته فقط، ويصرّح حين لا يعرف.",
+        sub: "Quirell — مساعد معرفي ثنائي اللغة لشركة خيالية. يقتبس من مستنداته فقط، ويصرّح حين لا يعرف.",
         foot: "شركة خيالية · استرجاع محلي مُحاكى · ليس نموذج ذكاء اصطناعي حيًّا",
       }
     : {
         kicker: "IYC CONCEPT DEMO",
         title: "Answers that show their sources.",
-        sub: "Orrery — a bilingual knowledge assistant for a fictional company. It quotes only its documents and says when it doesn’t know.",
+        sub: "Quirell — a bilingual knowledge assistant for a fictional company. It quotes only its documents and says when it doesn’t know.",
         foot: "Fictional company · simulated local retrieval · not a live AI model",
       };
   return `<!doctype html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><style>${FONTS}

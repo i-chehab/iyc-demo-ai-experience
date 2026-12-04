@@ -3,7 +3,7 @@ import type { Lang } from "@/content/kb";
 
 const en = {
   kicker: "Documentation",
-  title: "How Orrery works — and where it stops.",
+  title: "How Quirell works — and where it stops.",
   lede: "A practical guide to the sandbox: how to use it, how it matches and scores, how it decides to decline, how the workflow rules classify a message, and what it cannot do. Figures on this page are read from the source code when the site is built.",
   toc: "Contents",
   sections: {
@@ -81,7 +81,7 @@ const en = {
   answeredLabel: "Answered from",
   declinedLabel: "Declined",
   faq: [
-    { q: "Is this a real AI product?", a: "No. Orrery is a self-initiated IYC concept running on a fictional company's documents. It is not sold, licensed or operated as a service." },
+    { q: "Is this a real AI product?", a: "No. Quirell is a self-initiated IYC concept running on a fictional company's documents. It is not sold, licensed or operated as a service." },
     { q: "Does it use a large language model?", a: "No. There is no model, no API call and no embedding search. Answers are selected and quoted by deterministic keyword scoring in your browser." },
     { q: "Why does it decline questions that seem answerable?", a: "Because the gate is deliberately strict. If too little of your wording matches the best passage, it prefers declining to quoting something loosely related. Rephrasing with words from the documents usually helps." },
     { q: "Can I ask in Arabic on the English page (or the reverse)?", a: "Yes. The question's language is detected from its letters and answered from that language's library, with a note that it differs from the page language." },
@@ -97,7 +97,7 @@ type Docs = typeof en;
 
 const ar: Docs = {
   kicker: "التوثيق",
-  title: "كيف يعمل «مدار» — وأين يتوقف.",
+  title: "كيف يعمل Quirell — وأين يتوقف.",
   lede: "دليل عملي للبيئة التجريبية: كيف تستخدمها، وكيف تطابق وتقيّم، وكيف تقرر الاعتذار، وكيف تصنّف قواعد سير العمل الرسالة، وما الذي لا تستطيع فعله. تُقرأ الأرقام في هذه الصفحة من الشيفرة المصدرية عند بناء الموقع.",
   toc: "المحتويات",
   sections: {
@@ -175,7 +175,7 @@ const ar: Docs = {
   answeredLabel: "أُجيب من",
   declinedLabel: "تم الاعتذار",
   faq: [
-    { q: "هل هذا منتج ذكاء اصطناعي حقيقي؟", a: "لا. «مدار» مفهوم بمبادرة ذاتية من IYC يعمل على مستندات شركة خيالية. لا يُباع ولا يُرخَّص ولا يُشغَّل كخدمة." },
+    { q: "هل هذا منتج ذكاء اصطناعي حقيقي؟", a: "لا. Quirell مفهوم بمبادرة ذاتية من IYC يعمل على مستندات شركة خيالية. لا يُباع ولا يُرخَّص ولا يُشغَّل كخدمة." },
     { q: "هل يستخدم نموذجًا لغويًا كبيرًا؟", a: "لا. لا يوجد نموذج ولا استدعاء لواجهة برمجية ولا بحث بالتضمينات. تُختار الإجابات وتُقتبس بتقييم حتمي للكلمات المفتاحية داخل متصفحك." },
     { q: "لماذا يعتذر عن أسئلة تبدو قابلة للإجابة؟", a: "لأن البوابة صارمة عن قصد. إذا تطابق جزء ضئيل من صياغتك مع أفضل فقرة، فإنه يفضّل الاعتذار على اقتباس شيء ذي صلة ضعيفة. وغالبًا ما تفيد إعادة الصياغة بكلمات من المستندات." },
     { q: "هل يمكنني السؤال بالإنجليزية في الصفحة العربية (أو العكس)؟", a: "نعم. تُكتشف لغة السؤال من حروفه ويُجاب عنه من مكتبة تلك اللغة، مع ملاحظة بأنها تختلف عن لغة الصفحة." },

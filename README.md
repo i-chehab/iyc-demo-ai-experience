@@ -1,11 +1,11 @@
-# Orrery — grounded knowledge desk (IYC self-initiated concept)
+# Quirell — grounded knowledge desk (IYC self-initiated concept)
 
-A bilingual (English / Arabic) product website and interactive sandbox for **Orrery**, a concept for a
+A bilingual (English / Arabic) product website and interactive sandbox for **Quirell**, a concept for a
 knowledge desk that answers only from approved documents, quotes and cites them, declines when they are
 silent, and prepares work for human review. It runs on the library of **Calder & Sand**, a fictional
 workspace company.
 
-> **Disclosure.** Orrery is an IYC self-initiated concept — not client work and not a product on sale.
+> **Disclosure.** Quirell is an IYC self-initiated concept — not client work and not a product on sale.
 > The company, its documents and all sample data are fictional. The "AI" is **deterministic local keyword
 > retrieval (BM25) and rule-based workflow simulation** in the browser — **not a live language model**, not
 > a RAG service and not an embedding search. No API keys, no external calls, no real integrations. The site
@@ -22,7 +22,7 @@ Every page exists at `/en/…` and `/ar/…` (RTL). `/` redirects to the remembe
 | `/{en,ar}/use-cases/` | Customer support, internal knowledge, operations intake — synthetic questions and ticket previews run through the engine at build time, the passages they cite, and what a real deployment would add |
 | `/{en,ar}/docs/` | Getting started, keyword matching and synonyms, the 10-document / 26-passage library, citations, BM25 scoring and the refusal gate, workflow rules, limitations, example questions, FAQ, running locally |
 | `/{en,ar}/security/` | Actual demo behaviour (local processing, no submission, no microphone, storage keys, read-aloud), masking limits with real outputs, what is *not* claimed, and — separately — production requirements |
-| `/{en,ar}/about/` | Why IYC built it, the fictional company, principles, what Orrery is not, contact via <https://iyc.global/> (no form) |
+| `/{en,ar}/about/` | Why IYC built it, the fictional company, principles, what Quirell is not, contact via <https://iyc.global/> (no form) |
 | `/{en,ar}/demo/` | The interactive sandbox (chat, sources, trace, refusal, workflow preview, copy/review, knowledge map, library, optional read-aloud) |
 
 **Old links keep working.** The demo used to live at `/{locale}/`. `/{locale}/#assistant`, `#workflow`,

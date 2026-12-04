@@ -1,5 +1,5 @@
 <#
-  Orrery (IYC concept demo) - clone / update / install / check / build / test / preview (Windows PowerShell 5.1+ or PowerShell 7).
+  Quirell (IYC concept demo) - clone / update / install / check / build / test / preview (Windows PowerShell 5.1+ or PowerShell 7).
 
   Works from anywhere: inside the repository it acts on that checkout; outside it, it clones into
   .\iyc-demo-ai-experience (or -Dir) first.

@@ -55,7 +55,7 @@ for (const locale of ["en", "ar"]) {
 test("metadata, alternates and preview assets exist", async ({ page, request, errors }) => {
   void errors;
   await page.goto("/en/");
-  await expect(page).toHaveTitle(/Orrery/);
+  await expect(page).toHaveTitle(/Quirell/);
   await expect(page.locator('link[rel="alternate"][hreflang="ar"]')).toHaveAttribute("href", /\/ar\/$/);
   await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveCount(1);
   const og = await page.locator('meta[property="og:image"]').getAttribute("content");

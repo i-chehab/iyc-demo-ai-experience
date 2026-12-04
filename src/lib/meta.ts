@@ -23,10 +23,10 @@ export function pageMetadata(locale: Lang, page: PageId): Metadata {
       title: m.title,
       description: m.description,
       url: path,
-      siteName: "Orrery · IYC self-initiated concept",
+      siteName: "Quirell · IYC self-initiated concept",
       locale: locale === "ar" ? "ar" : "en",
       alternateLocale: locale === "ar" ? ["en"] : ["ar"],
-      images: [{ url: og, width: 1200, height: 630, alt: locale === "ar" ? "مساعد «مدار» المعرفي — مفهوم من IYC" : "Orrery knowledge assistant — IYC concept" }],
+      images: [{ url: og, width: 1200, height: 630, alt: locale === "ar" ? "مساعد Quirell المعرفي — مفهوم من IYC" : "Quirell knowledge assistant — IYC concept" }],
     },
     twitter: { card: "summary_large_image", title: m.title, description: m.description, images: [og] },
   };

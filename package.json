@@ -2,7 +2,7 @@
   "name": "iyc-demo-ai-experience",
   "version": "0.1.0",
   "private": true,
-  "description": "IYC concept demo: Orrery, a simulated local-retrieval knowledge assistant for a fictional company (Calder & Sand).",
+  "description": "IYC concept demo: Quirell, a simulated local-retrieval knowledge assistant for a fictional company (Calder & Sand).",
   "license": "UNLICENSED",
   "packageManager": "pnpm@10.28.0",
   "engines": {

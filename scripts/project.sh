@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Orrery (IYC concept demo) — clone / update / install / check / build / test / preview.
+# Quirell (IYC concept demo) — clone / update / install / check / build / test / preview.
 #
 # Works from anywhere:
 #   - inside the repository: acts on that checkout

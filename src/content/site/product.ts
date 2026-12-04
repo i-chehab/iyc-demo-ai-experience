@@ -64,7 +64,7 @@ const productEn = {
     storageV: "conversation: this tab's session storage · preferences and language: local storage",
   },
   compareTitle: "Sandbox today, production tomorrow",
-  compareLede: "The “In this sandbox” column is implemented. The last column is what a real deployment would still need; none of it exists in Orrery.",
+  compareLede: "The “In this sandbox” column is implemented. The last column is what a real deployment would still need; none of it exists in Quirell.",
   compareCols: ["Area", "In this sandbox", "A production build would need"],
   compare: [
     ["Knowledge", "10 fictional documents, bundled with the page", "Owned, versioned content with review and expiry dates"],
@@ -84,7 +84,7 @@ const productEn = {
     "Separate libraries per team or audience, with permissions on each",
   ],
   ctaTitle: "Want to see this pattern on your own documents?",
-  ctaText: "Orrery uses a fictional library. A real project starts with your content, your questions and your review process — IYC can help you scope it.",
+  ctaText: "Quirell uses a fictional library. A real project starts with your content, your questions and your review process — IYC can help you scope it.",
 };
 type Product = typeof productEn;
 
@@ -149,7 +149,7 @@ const productAr: Product = {
     storageV: "المحادثة: ذاكرة الجلسة لهذا التبويب · التفضيلات واللغة: التخزين المحلي",
   },
   compareTitle: "البيئة التجريبية اليوم، والنسخة الفعلية غدًا",
-  compareLede: "ما في عمود «في هذه البيئة التجريبية» مُنفَّذ. أما العمود الأخير فهو ما يحتاجه التطبيق الفعلي، ولا شيء منه موجود في «مدار».",
+  compareLede: "ما في عمود «في هذه البيئة التجريبية» مُنفَّذ. أما العمود الأخير فهو ما يحتاجه التطبيق الفعلي، ولا شيء منه موجود في Quirell.",
   compareCols: ["المجال", "في هذه البيئة التجريبية", "ما تحتاجه النسخة الفعلية"],
   compare: [
     ["المعرفة", "10 مستندات خيالية مضمّنة في الصفحة", "محتوى له مالك وإصدارات، مع مراجعة وتواريخ انتهاء صلاحية"],
@@ -169,7 +169,7 @@ const productAr: Product = {
     "مكتبات منفصلة لكل فريق أو جمهور، مع صلاحيات لكل منها",
   ],
   ctaTitle: "هل تريد رؤية هذا النمط على مستنداتك؟",
-  ctaText: "يستخدم «مدار» مكتبة خيالية. أما المشروع الفعلي فيبدأ بمحتواك وأسئلتك وآلية المراجعة لديك — ويمكن لـ IYC مساعدتك في تحديد نطاقه.",
+  ctaText: "يستخدم Quirell مكتبة خيالية. أما المشروع الفعلي فيبدأ بمحتواك وأسئلتك وآلية المراجعة لديك — ويمكن لـ IYC مساعدتك في تحديد نطاقه.",
 };
 
 const SUPPORT_QS = { en: ["Can I return a custom-made sofa?", "How quickly do you respond to urgent issues?", "Do you deliver on weekends?"], ar: ["هل يمكنني إرجاع أريكة مصنوعة حسب الطلب؟", "ما سرعة الرد على المشكلات العاجلة؟", "هل توصلون في عطلة نهاية الأسبوع؟"] };

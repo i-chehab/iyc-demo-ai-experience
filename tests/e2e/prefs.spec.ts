@@ -5,7 +5,7 @@ test("language switch keeps the section, remembers the locale and the root redir
   await page.goto("/en/demo/#workflow");
   await page.getByRole("link", { name: "اقرأ هذه الصفحة بالعربية" }).click();
   await expect(page).toHaveURL(/\/ar\/demo\/#workflow$/);
-  expect(await page.evaluate(() => localStorage.getItem("orrery:locale"))).toBe("ar");
+  expect(await page.evaluate(() => localStorage.getItem("quirell:locale"))).toBe("ar");
   await page.goto("/");
   await expect(page).toHaveURL(/\/ar\/$/);
 });

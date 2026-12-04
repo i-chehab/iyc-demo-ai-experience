@@ -1,4 +1,4 @@
-# Design notes — Orrery
+# Design notes — Quirell
 
 ## Commercial site (v2, 2026-11-30)
 
@@ -39,7 +39,7 @@ The sections below describe the demo and are unchanged except where noted.
 - **Fictional client:** Calder & Sand (Arabic: «كالدر وساند»), a workspace furniture and fit-out company.
   Chosen because its policies (delivery, returns, warranty, billing, projects) are concrete, easy to
   verify by eye, and typical of what a business would put behind an assistant.
-- **Assistant:** *Orrery* (Arabic: «مدار», "orbit"). An orrery is a mechanical model whose moving parts
+- **Assistant:** *Quirell* (renamed from Quirell on 2026-12-04 after a trademark knockout; the same Latin name is used in Arabic). The knowledge map keeps the orrery metaphor: an orrery is a mechanical model whose moving parts
   you can see. That fits an assistant whose reasoning is inspectable.
 - **Concept disclosure** ("IYC self-initiated concept") sits directly under the header on every page, in both languages at
   once (page language first). It repeats in the engine badge, the "How it works" limits list,

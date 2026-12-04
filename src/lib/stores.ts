@@ -67,7 +67,7 @@ export interface Prefs {
   speech: boolean;
   motionPaused: boolean;
 }
-export const PREFS_KEY = "orrery:prefs";
+export const PREFS_KEY = "quirell:prefs";
 const DEFAULT_PREFS: Prefs = { showTrace: true, speech: false, motionPaused: false };
 
 export const prefsStore = createStore<Prefs>(DEFAULT_PREFS, (s) => writeJSON("local", PREFS_KEY, s));
@@ -82,7 +82,7 @@ export interface ChatState {
   entries: ChatEntry[];
   selected: number | null; // entry whose sources are shown; null = latest
 }
-export const CHAT_KEY = "orrery:chat";
+export const CHAT_KEY = "quirell:chat";
 export const MAX_QUESTION = 400;
 const MAX_ENTRIES = 40;
 

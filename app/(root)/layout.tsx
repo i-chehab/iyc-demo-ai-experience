@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Orrery · IYC concept demo",
+  title: "Quirell · IYC concept demo",
   description: "Choose a language: English or Arabic.",
   robots: { index: false, follow: false },
   alternates: { canonical: "/", languages: { en: "/en/", ar: "/ar/", "x-default": "/" } },

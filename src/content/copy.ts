@@ -44,13 +44,13 @@ export const UNANSWERABLE: Record<Lang, string> = {
 
 const en = {
   meta: {
-    title: "Orrery — a knowledge assistant that shows its sources · IYC concept demo",
+    title: "Quirell — a knowledge assistant that shows its sources · IYC concept demo",
     description:
       "An IYC concept demo: a bilingual knowledge assistant for a fictional workspace company. Local, simulated retrieval with cited sources, honest no-answer behaviour and an inquiry-to-ticket workflow preview.",
-    ogAlt: "Orrery knowledge assistant — IYC concept demo",
+    ogAlt: "Quirell knowledge assistant — IYC concept demo",
   },
   skip: "Skip to the assistant",
-  brand: "Orrery",
+  brand: "Quirell",
   brandSub: "Knowledge desk · concept",
   nav: { assistant: "Assistant", workflow: "Workflow", method: "How it works", library: "Library", business: "For businesses" },
   langSwitch: { label: "العربية", aria: "اقرأ هذه الصفحة بالعربية" },
@@ -66,7 +66,7 @@ const en = {
   hero: {
     eyebrow: "AI integration showcase",
     title: "Answers that show their sources.",
-    lede: "Orrery is a knowledge-assistant concept for Calder & Sand, a fictional workspace company. It answers only from a small document library, quotes the exact passage it relied on, and says plainly when the library has no answer.",
+    lede: "Quirell is a knowledge-assistant concept for Calder & Sand, a fictional workspace company. It answers only from a small document library, quotes the exact passage it relied on, and says plainly when the library has no answer.",
     primary: "Ask a question",
     secondary: "See the workflow",
     facts: [
@@ -89,7 +89,7 @@ const en = {
   assistant: {
     kicker: "01 — Assistant",
     title: "Ask the knowledge desk",
-    lede: "Ask about delivery, returns, warranty, billing, projects or care plans — in English or Arabic. Try something the library doesn't cover to see Orrery decline instead of guessing.",
+    lede: "Ask about delivery, returns, warranty, billing, projects or care plans — in English or Arabic. Try something the library doesn't cover to see Quirell decline instead of guessing.",
     engine: "Simulated · local retrieval · not a live model",
     simShort: "Simulated · not a live model",
     conversation: "Conversation",
@@ -104,7 +104,7 @@ const en = {
     unanswerable: "Try one it can't answer",
     empty: "No questions yet. Pick a suggestion or write your own — answers will appear here with their sources.",
     you: "You",
-    bot: "Orrery",
+    bot: "Quirell",
     fromKb: "Quoted from the library",
     related: "Also relevant",
     none: "I couldn't find this in the Calder & Sand documents, so I won't guess. Try rephrasing, or ask about one of these topics:",
@@ -127,7 +127,7 @@ const en = {
     openLibrary: "Open in library",
     passage: "Passage",
     trace: "Retrieval trace",
-    traceLede: "Top passages by BM25 score. Orrery answers only when the best passage covers enough of the question.",
+    traceLede: "Top passages by BM25 score. Quirell answers only when the best passage covers enough of the question.",
     coverage: "Question coverage",
     threshold: "needed",
     matched: "Matched terms",
@@ -140,7 +140,7 @@ const en = {
   workflow: {
     kicker: "02 — Workflow",
     title: "From inquiry to ticket preview",
-    lede: "Paste a customer message. Orrery classifies it, picks a priority, finds the relevant policy and drafts a ticket for a person to review. It is a preview only: no ticket is created and nothing is sent.",
+    lede: "Paste a customer message. Quirell classifies it, picks a priority, finds the relevant policy and drafts a ticket for a person to review. It is a preview only: no ticket is created and nothing is sent.",
     inputLabel: "Customer inquiry",
     placeholder: "Paste or write a customer message…",
     samples: "Sample inquiries",
@@ -194,7 +194,7 @@ const en = {
       { t: "Normalise", d: "Text is lower-cased. Arabic diacritics and letter variants are unified, common prefixes and suffixes are trimmed, and a short hand-written synonym list links related words across both languages." },
       { t: "Index", d: "Each of the passages is indexed with BM25 — a classic keyword-ranking formula — when the page loads. There are no embeddings and no server." },
       { t: "Retrieve", d: "Your question is matched against passages written in the same language as the question, and every passage gets a score." },
-      { t: "Gate", d: "If the best passage covers too little of the question, Orrery declines and lists topics it can help with." },
+      { t: "Gate", d: "If the best passage covers too little of the question, Quirell declines and lists topics it can help with." },
       { t: "Quote & cite", d: "Answers are sentences copied word for word from the top passage, each linked to its source in the library." },
     ],
     limitsTitle: "What this demo does not do",
@@ -245,13 +245,13 @@ export type Copy = typeof en;
 
 const ar: Copy = {
   meta: {
-    title: "مدار — مساعد معرفي يُظهر مصادره · عرض مفاهيمي من IYC",
+    title: "Quirell — مساعد معرفي يُظهر مصادره · عرض مفاهيمي من IYC",
     description:
       "عرض مفاهيمي من IYC: مساعد معرفي ثنائي اللغة لشركة خيالية متخصصة في تجهيز بيئات العمل. استرجاع محلي مُحاكى مع مصادر موثّقة، وتصريح صادق عند غياب الإجابة، ومعاينة لسير عمل يحوّل الاستفسار إلى تذكرة.",
-    ogAlt: "مساعد «مدار» المعرفي — عرض مفاهيمي من IYC",
+    ogAlt: "مساعد Quirell المعرفي — عرض مفاهيمي من IYC",
   },
   skip: "انتقل إلى المساعد",
-  brand: "مدار",
+  brand: "Quirell",
   brandSub: "مكتب المعرفة · نموذج مفاهيمي",
   nav: { assistant: "المساعد", workflow: "سير العمل", method: "آلية العمل", library: "المكتبة", business: "للشركات" },
   langSwitch: { label: "English", aria: "Read this page in English" },
@@ -267,7 +267,7 @@ const ar: Copy = {
   hero: {
     eyebrow: "عرض لتكامل الذكاء الاصطناعي",
     title: "إجابات تُظهر مصادرها.",
-    lede: "«مدار» نموذج مفاهيمي لمساعد معرفي لشركة «كالدر وساند»، وهي شركة خيالية متخصصة في تجهيز بيئات العمل. يجيب فقط من مكتبة صغيرة من المستندات، ويقتبس الفقرة التي اعتمد عليها بنصّها، ويصرّح بوضوح حين لا تتضمن المكتبة إجابة.",
+    lede: "Quirell نموذج مفاهيمي لمساعد معرفي لشركة «كالدر وساند»، وهي شركة خيالية متخصصة في تجهيز بيئات العمل. يجيب فقط من مكتبة صغيرة من المستندات، ويقتبس الفقرة التي اعتمد عليها بنصّها، ويصرّح بوضوح حين لا تتضمن المكتبة إجابة.",
     primary: "اطرح سؤالًا",
     secondary: "استعرض سير العمل",
     facts: [
@@ -290,7 +290,7 @@ const ar: Copy = {
   assistant: {
     kicker: "01 — المساعد",
     title: "اسأل مكتب المعرفة",
-    lede: "اسأل عن التوصيل أو الإرجاع أو الضمان أو الفواتير أو المشاريع أو خطط العناية، بالعربية أو الإنجليزية. وجرّب سؤالًا لا تغطيه المكتبة لترى كيف يعتذر «مدار» بدلًا من التخمين.",
+    lede: "اسأل عن التوصيل أو الإرجاع أو الضمان أو الفواتير أو المشاريع أو خطط العناية، بالعربية أو الإنجليزية. وجرّب سؤالًا لا تغطيه المكتبة لترى كيف يعتذر Quirell بدلًا من التخمين.",
     engine: "محاكاة · استرجاع محلي · ليس نموذجًا حيًّا",
     simShort: "محاكاة · ليس نموذجًا حيًّا",
     conversation: "المحادثة",
@@ -305,7 +305,7 @@ const ar: Copy = {
     unanswerable: "جرّب سؤالًا لا يستطيع الإجابة عنه",
     empty: "لا توجد أسئلة بعد. اختر سؤالًا مقترحًا أو اكتب سؤالك، وستظهر الإجابات هنا مع مصادرها.",
     you: "أنت",
-    bot: "مدار",
+    bot: "Quirell",
     fromKb: "مقتبس من المكتبة",
     related: "ذو صلة أيضًا",
     none: "لم أجد ذلك في مستندات «كالدر وساند»، لذلك لن أخمّن. جرّب إعادة صياغة السؤال، أو اسأل عن أحد هذه الموضوعات:",
@@ -328,7 +328,7 @@ const ar: Copy = {
     openLibrary: "افتح في المكتبة",
     passage: "الفقرة",
     trace: "أثر الاسترجاع",
-    traceLede: "أعلى الفقرات وفق درجة BM25. لا يجيب «مدار» إلا إذا غطّت أفضل فقرة قدرًا كافيًا من السؤال.",
+    traceLede: "أعلى الفقرات وفق درجة BM25. لا يجيب Quirell إلا إذا غطّت أفضل فقرة قدرًا كافيًا من السؤال.",
     coverage: "تغطية السؤال",
     threshold: "المطلوب",
     matched: "المصطلحات المطابقة",
@@ -341,7 +341,7 @@ const ar: Copy = {
   workflow: {
     kicker: "02 — سير العمل",
     title: "من الاستفسار إلى معاينة التذكرة",
-    lede: "الصق رسالة عميل، وسيصنّفها «مدار» ويحدد أولويتها ويجد السياسة ذات الصلة ثم يُعدّ مسودة تذكرة ليراجعها شخص مختص. إنها معاينة فقط: لا تُنشأ أي تذكرة ولا يُرسل أي شيء.",
+    lede: "الصق رسالة عميل، وسيصنّفها Quirell ويحدد أولويتها ويجد السياسة ذات الصلة ثم يُعدّ مسودة تذكرة ليراجعها شخص مختص. إنها معاينة فقط: لا تُنشأ أي تذكرة ولا يُرسل أي شيء.",
     inputLabel: "استفسار العميل",
     placeholder: "الصق رسالة العميل أو اكتبها…",
     samples: "استفسارات نموذجية",
@@ -395,7 +395,7 @@ const ar: Copy = {
       { t: "التوحيد", d: "تُحوَّل الحروف اللاتينية إلى حروف صغيرة، وتُزال التشكيلات العربية وتُوحَّد صور الحروف، وتُقتطع السوابق واللواحق الشائعة، وتربط قائمة مرادفات قصيرة مكتوبة يدويًا بين الكلمات المترابطة في اللغتين." },
       { t: "الفهرسة", d: "تُفهرس كل فقرة عند تحميل الصفحة باستخدام BM25، وهي معادلة كلاسيكية لترتيب النتائج وفق الكلمات المفتاحية. لا توجد تضمينات دلالية ولا خادم." },
       { t: "الاسترجاع", d: "يُطابَق سؤالك مع الفقرات المكتوبة بلغة السؤال نفسها، وتحصل كل فقرة على درجة." },
-      { t: "البوابة", d: "إذا غطّت أفضل فقرة جزءًا ضئيلًا من السؤال، يعتذر «مدار» ويعرض الموضوعات التي يمكنه المساعدة فيها." },
+      { t: "البوابة", d: "إذا غطّت أفضل فقرة جزءًا ضئيلًا من السؤال، يعتذر Quirell ويعرض الموضوعات التي يمكنه المساعدة فيها." },
       { t: "الاقتباس والإسناد", d: "الإجابات جمل منسوخة حرفيًا من أفضل فقرة، وكل جملة مرتبطة بمصدرها في المكتبة." },
     ],
     limitsTitle: "ما لا يفعله هذا العرض",

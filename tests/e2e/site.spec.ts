@@ -60,7 +60,7 @@ test("header navigation reaches every page and marks the current one", async ({ 
   await page.getByRole("link", { name: "Open the demo" }).click();
   await expect(page).toHaveURL(/\/en\/demo\/$/);
   await expect(page.locator("#question")).toBeVisible();
-  await page.getByRole("link", { name: /Orrery — / }).click();
+  await page.getByRole("link", { name: /Quirell — / }).click();
   await expect(page).toHaveURL(/\/en\/$/);
 });
 
@@ -89,7 +89,7 @@ test("language switch keeps the page and section in both directions", async ({ p
   await page.goto("/ar/security/");
   await page.getByRole("link", { name: "Read this page in English" }).click();
   await expect(page).toHaveURL(/\/en\/security\/$/);
-  expect(await page.evaluate(() => localStorage.getItem("orrery:locale"))).toBe("en");
+  expect(await page.evaluate(() => localStorage.getItem("quirell:locale"))).toBe("en");
 });
 
 test.describe("legacy deep links from the single-page version are forwarded", () => {
@@ -124,7 +124,7 @@ test("informational pages do not load the retrieval engine or knowledge base; th
   void errors;
   test.setTimeout(60_000);
   // Strings that only exist in the engine/knowledge-base modules.
-  const MARKERS = ["Seating frames and mechanisms carry", "COVERAGE_THRESHOLD", "orrery:chat"];
+  const MARKERS = ["Seating frames and mechanisms carry", "COVERAGE_THRESHOLD", "quirell:chat"];
   const marker = /Seating frames and mechanisms carry|reschedule:2\.5|§urgent|"§"/;
   const scan = async (path: string) => {
     const bodies: string[] = [];

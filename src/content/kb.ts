@@ -314,15 +314,15 @@ export const KB: KbDoc[] = [
     code: "KB-10",
     cluster: 0,
     title: { en: "About this assistant", ar: "عن هذا المساعد" },
-    short: { en: "About", ar: "عن مدار" },
+    short: { en: "About", ar: "عن Quirell" },
     question: { en: "Is my question sent to a server?", ar: "هل يُرسل سؤالي إلى خادم؟" },
     passages: [
       {
         id: "kb-10-1",
         heading: { en: "How answers are chosen", ar: "كيف تُختار الإجابات" },
         text: {
-          en: "Orrery answers only from Calder & Sand documents. If the documents do not contain an answer, it says so instead of guessing.",
-          ar: "يجيب «مدار» فقط من مستندات «كالدر وساند». وإذا لم تتضمن المستندات إجابة، يصرّح بذلك بدلًا من التخمين.",
+          en: "Quirell answers only from Calder & Sand documents. If the documents do not contain an answer, it says so instead of guessing.",
+          ar: "يجيب Quirell فقط من مستندات «كالدر وساند». وإذا لم تتضمن المستندات إجابة، يصرّح بذلك بدلًا من التخمين.",
         },
       },
       {

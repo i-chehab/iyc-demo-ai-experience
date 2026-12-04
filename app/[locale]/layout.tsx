@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 // page's generateMetadata (src/lib/meta.ts). The layout only sets shared items.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  applicationName: "Orrery (IYC concept)",
+  applicationName: "Quirell (IYC concept)",
   robots: { index: false, follow: false },
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192" }], apple: "/apple-icon.png" },
   manifest: "/manifest.webmanifest",

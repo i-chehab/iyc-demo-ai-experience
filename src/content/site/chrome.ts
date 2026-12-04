@@ -51,37 +51,37 @@ const en: Chrome = {
   breadcrumbHome: "Home",
   meta: {
     home: {
-      title: "Orrery — from approved knowledge to accountable action · IYC concept",
+      title: "Quirell — from approved knowledge to accountable action · IYC concept",
       description:
-        "Orrery is an IYC self-initiated concept for a grounded knowledge desk: cited answers from approved documents, honest refusals and human-reviewed workflow previews. Fictional company, simulated local retrieval.",
+        "Quirell is an IYC self-initiated concept for a grounded knowledge desk: cited answers from approved documents, honest refusals and human-reviewed workflow previews. Fictional company, simulated local retrieval.",
     },
     product: {
-      title: "Product — what the Orrery sandbox does today · IYC concept",
+      title: "Product — what the Quirell sandbox does today · IYC concept",
       description:
         "Knowledge retrieval, verbatim cited answers, refusal behaviour, a bilingual document library and a ticket-preview workflow — separated clearly from capabilities a production build would still need.",
     },
     "use-cases": {
-      title: "Use cases — support, internal knowledge, operations · Orrery concept",
+      title: "Use cases — support, internal knowledge, operations · Quirell concept",
       description:
         "Three ways a grounded knowledge desk can work, each with synthetic questions, the passages the demo cites and the preview outcome it produces. No customer results are claimed.",
     },
     docs: {
-      title: "How it works — retrieval, scoring and rules · Orrery documentation",
+      title: "How it works — retrieval, scoring and rules · Quirell documentation",
       description:
         "Getting started, keyword matching and synonyms, the 10-document library, BM25 scoring, the refusal gate, citations, workflow classification rules, limitations, example questions and FAQ.",
     },
     security: {
-      title: "Security & privacy — what the demo actually does · Orrery concept",
+      title: "Security & privacy — what the demo actually does · Quirell concept",
       description:
         "Local processing, no network submission, no microphone, what is stored in your browser, the limits of regex masking — and, separately, what a production deployment would need.",
     },
     about: {
-      title: "About Orrery and contact · IYC self-initiated concept",
+      title: "About Quirell and contact · IYC self-initiated concept",
       description:
-        "Why IYC built Orrery as a self-initiated concept, the fictional Calder & Sand library behind it, the principles it follows, and how to discuss a real project with IYC.",
+        "Why IYC built Quirell as a self-initiated concept, the fictional Calder & Sand library behind it, the principles it follows, and how to discuss a real project with IYC.",
     },
     demo: {
-      title: "Interactive demo — ask, check sources, preview a ticket · Orrery",
+      title: "Interactive demo — ask, check sources, preview a ticket · Quirell",
       description:
         "Try the sandbox: ask in English or Arabic, see verbatim cited answers and refusals, inspect the retrieval trace and turn a customer message into a ticket preview. Nothing is sent.",
     },
@@ -97,7 +97,7 @@ const en: Chrome = {
     gettingStarted: "Getting started",
     inquiry: "Discuss a project with IYC",
     lastLine:
-      "Orrery is an IYC self-initiated concept, not client work and not a product on sale. Calder & Sand, its documents and all sample data are fictional. No real customers, results, certifications or integrations are represented.",
+      "Quirell is an IYC self-initiated concept, not client work and not a product on sale. Calder & Sand, its documents and all sample data are fictional. No real customers, results, certifications or integrations are represented.",
     fonts: "Typefaces: Instrument Serif, IBM Plex Sans, IBM Plex Sans Arabic, IBM Plex Mono, Noto Naskh Arabic — SIL Open Font License.",
     language: "Language",
     top: "Back to top",
@@ -114,7 +114,7 @@ const ar: Chrome = {
     "use-cases": "حالات الاستخدام",
     docs: "آلية العمل",
     security: "الأمان والخصوصية",
-    about: "عن مدار",
+    about: "عن Quirell",
     demo: "العرض التفاعلي",
   },
   navLabel: "التنقل الرئيسي",
@@ -124,37 +124,37 @@ const ar: Chrome = {
   breadcrumbHome: "الرئيسية",
   meta: {
     home: {
-      title: "مدار — من المعرفة المعتمدة إلى إجراء يمكن مساءلته · مفهوم من IYC",
+      title: "Quirell — من المعرفة المعتمدة إلى إجراء يمكن مساءلته · مفهوم من IYC",
       description:
-        "«مدار» مفهوم بمبادرة ذاتية من IYC لمكتب معرفة مُسند إلى المصادر: إجابات موثّقة من مستندات معتمدة، واعتذار صريح عند غياب الإجابة، ومعاينات لسير العمل يراجعها الإنسان. شركة خيالية واسترجاع محلي مُحاكى.",
+        "Quirell مفهوم بمبادرة ذاتية من IYC لمكتب معرفة مُسند إلى المصادر: إجابات موثّقة من مستندات معتمدة، واعتذار صريح عند غياب الإجابة، ومعاينات لسير العمل يراجعها الإنسان. شركة خيالية واسترجاع محلي مُحاكى.",
     },
     product: {
-      title: "المنتج — ما يقدّمه عرض «مدار» اليوم · مفهوم من IYC",
+      title: "المنتج — ما يقدّمه عرض Quirell اليوم · مفهوم من IYC",
       description:
         "استرجاع المعرفة، وإجابات مقتبسة حرفيًا مع مصادرها، وسلوك الاعتذار، ومكتبة مستندات ثنائية اللغة، وسير عمل لمعاينة التذاكر — مع فصل واضح عمّا تحتاجه النسخة الفعلية.",
     },
     "use-cases": {
-      title: "حالات الاستخدام — الدعم والمعرفة الداخلية والعمليات · مفهوم «مدار»",
+      title: "حالات الاستخدام — الدعم والمعرفة الداخلية والعمليات · مفهوم Quirell",
       description:
         "ثلاث طرق يمكن أن يعمل بها مكتب معرفة مُسند إلى المصادر، لكل منها أسئلة تجريبية والفقرات التي يستشهد بها العرض والنتيجة التي يعاينها. لا نتائج عملاء مزعومة.",
     },
     docs: {
-      title: "آلية العمل — الاسترجاع والتقييم والقواعد · توثيق «مدار»",
+      title: "آلية العمل — الاسترجاع والتقييم والقواعد · توثيق Quirell",
       description:
         "دليل البدء، ومطابقة الكلمات المفتاحية والمرادفات، ومكتبة المستندات العشرة، وتقييم BM25، وبوابة الاعتذار، والاستشهادات، وقواعد تصنيف سير العمل، والحدود، وأمثلة الأسئلة، والأسئلة الشائعة.",
     },
     security: {
-      title: "الأمان والخصوصية — ما يفعله العرض فعلًا · مفهوم «مدار»",
+      title: "الأمان والخصوصية — ما يفعله العرض فعلًا · مفهوم Quirell",
       description:
         "معالجة محلية، ولا إرسال عبر الشبكة، ولا ميكروفون، وما يُحفظ في متصفحك، وحدود الإخفاء بالتعابير النمطية — ثم، بشكل منفصل، ما تحتاجه النسخة الفعلية.",
     },
     about: {
-      title: "عن «مدار» والتواصل · مفهوم بمبادرة ذاتية من IYC",
+      title: "عن Quirell والتواصل · مفهوم بمبادرة ذاتية من IYC",
       description:
-        "لماذا بنت IYC «مدار» مفهومًا بمبادرة ذاتية، والمكتبة الخيالية لشركة «كالدر وساند»، والمبادئ التي يتبعها، وكيف تناقش مشروعًا فعليًا مع IYC.",
+        "لماذا بنت IYC Quirell مفهومًا بمبادرة ذاتية، والمكتبة الخيالية لشركة «كالدر وساند»، والمبادئ التي يتبعها، وكيف تناقش مشروعًا فعليًا مع IYC.",
     },
     demo: {
-      title: "العرض التفاعلي — اسأل وتحقّق من المصادر وعاين التذكرة · مدار",
+      title: "العرض التفاعلي — اسأل وتحقّق من المصادر وعاين التذكرة · Quirell",
       description:
         "جرّب العرض: اسأل بالعربية أو الإنجليزية، وشاهد إجابات مقتبسة حرفيًا مع مصادرها، وحالات الاعتذار، وأثر الاسترجاع، وحوّل رسالة عميل إلى معاينة تذكرة. لا يُرسل أي شيء.",
     },
@@ -170,7 +170,7 @@ const ar: Chrome = {
     gettingStarted: "دليل البدء",
     inquiry: "ناقش مشروعك مع IYC",
     lastLine:
-      "«مدار» مفهوم بمبادرة ذاتية من IYC، وليس عملًا لعميل ولا منتجًا معروضًا للبيع. شركة «كالدر وساند» ومستنداتها وجميع البيانات النموذجية خيالية. لا يمثّل هذا الموقع أي عملاء أو نتائج أو شهادات أو تكاملات حقيقية.",
+      "Quirell مفهوم بمبادرة ذاتية من IYC، وليس عملًا لعميل ولا منتجًا معروضًا للبيع. شركة «كالدر وساند» ومستنداتها وجميع البيانات النموذجية خيالية. لا يمثّل هذا الموقع أي عملاء أو نتائج أو شهادات أو تكاملات حقيقية.",
     fonts: "الخطوط: Instrument Serif وIBM Plex Sans وIBM Plex Sans Arabic وIBM Plex Mono وNoto Naskh Arabic — بموجب رخصة SIL للخطوط المفتوحة.",
     language: "اللغة",
     top: "العودة إلى الأعلى",
